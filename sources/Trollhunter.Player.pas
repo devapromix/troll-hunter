@@ -85,6 +85,7 @@ type
     FBowMinDamage: UInt;
     FBowMaxDamage: UInt;
     FManaShieldPercent: UInt;
+    function IdentifyInventoryItem(Index: Int): Boolean;
     function GetVision: UInt;
     procedure Empty;
   public
@@ -1441,6 +1442,11 @@ begin
         Spellbook.BeginIdentifyScroll(Index);
         Exit;
       end;
+      if (efAllIdentification in FItem.Effects) and not HasUnidentifiedItems then
+      begin
+        MsgLog.Add('You have nothing to identify.');
+        Exit;
+      end;
       LTeleportX := -1;
       LTeleportY := -1;
       if (efTeleportation in FItem.Effects) then
@@ -1678,22 +1684,40 @@ begin
   Self.Calc;
 end;
 
-function TPlayer.IdentAllItems: boolean;
+function TPlayer.IdentifyInventoryItem(Index: Int): Boolean;
 var
   FItem: Item;
+begin
+  Result := False;
+  if IsDead or not Items_Inventory_IndexInRange(Index) then
+    Exit;
+  FItem := Items_Inventory_GetItem(Index);
+  if (FItem.Stack > 1) or (FItem.Amount > 1) then
+    Exit;
+  if (FItem.Identify <> 0) and (FItem.Prefix <> 0) then
+    Exit;
+  if not Items.Identify(FItem) then
+    Exit;
+  if (FItem.Identify = 0) or (FItem.Prefix = 0) then
+    Exit;
+  if Items_Inventory_SetItem(Index, FItem) <= 0 then
+    Exit;
+  MsgLog.Add(Format('You identified %s.', [Items.GetNameThe(FItem)]));
+  Statictics.Inc(stItIdent);
+  Result := True;
+end;
+
+function TPlayer.IdentAllItems: boolean;
+var
   FCount, I: Int;
 begin
   Result := False;
+  if IsDead then
+    Exit;
   FCount := Items_Inventory_GetCount().InRange(ItemMax);
   for I := 0 to FCount - 1 do
-  begin
-    FItem := Items_Inventory_GetItem(I);
-    if (FItem.Identify = 0) then
-    begin
-      Self.IdentItem(I);
+    if IdentifyInventoryItem(I) then
       Result := True;
-    end;
-  end;
   if Result then
     Self.Calc;
 end;
@@ -1701,16 +1725,23 @@ end;
 function TPlayer.HasUnidentifiedItems: boolean;
 var
   LCount, LIndex: Int;
+  LItem: Item;
 begin
   Result := False;
   LCount := Items_Inventory_GetCount().InRange(ItemMax);
   for LIndex := 0 to LCount - 1 do
-    if (Items_Inventory_GetItem(LIndex).Identify = 0) then
+  begin
+    LItem := Items_Inventory_GetItem(LIndex);
+    if (LItem.Stack <= 1) and (LItem.Amount = 1) and
+      ((LItem.Identify = 0) or (LItem.Prefix = 0)) then
       Exit(True);
+  end;
 end;
 
 procedure TPlayer.IdentifyAllItems;
 begin
+  if IsDead then
+    Exit;
   if not Self.HasUnidentifiedItems then
   begin
     MsgLog.Add('You have nothing to identify.');
@@ -1726,32 +1757,21 @@ begin
     Self.IdentAllItems;
     MsgLog.Add(Format('You identify all items (-%d gold).',
       [CIdentifyAllItemsCost]));
+    Wait;
   end;
 end;
 
 procedure TPlayer.IdentItem(Index: Int);
 var
-  FItem: Item;
   LPendingSpell: Boolean;
 begin
   if IsDead or not Items_Inventory_IndexInRange(Index) then
     Exit;
-  FItem := Items_Inventory_GetItem(Index);
-  if ((FItem.Stack > 1) or (FItem.Amount > 1)) then
-    Exit;
-  if (FItem.Identify <> 0) and (FItem.Prefix <> 0) then
-    Exit;
   LPendingSpell := Spellbook.HasPendingSpell;
   if not Spellbook.CanCompletePendingSpell(spIdentify) then
     Exit;
-  if not Items.Identify(FItem) then
+  if not IdentifyInventoryItem(Index) then
     Exit;
-  if (FItem.Identify = 0) or (FItem.Prefix = 0) then
-    Exit;
-  if Items_Inventory_SetItem(Index, FItem) <= 0 then
-    Exit;
-  MsgLog.Add(Format('You identified %s.', [Items.GetNameThe(FItem)]));
-  Statictics.Inc(stItIdent);
   if LPendingSpell then
     Spellbook.CompletePendingSpell
   else
