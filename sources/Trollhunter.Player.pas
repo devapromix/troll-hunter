@@ -1577,7 +1577,7 @@ end;
 function TPlayer.GetSellPrice(const AItem: Item): Int;
 begin
   if (AItem.Identify = 0) or (AItem.Prefix = 0) then
-    Result := ItemBase[TItemEnum(AItem.ItemID)].Price div 10
+    Result := Math.Max(1, ItemBase[TItemEnum(AItem.ItemID)].Price div 10)
   else
     Result := AItem.Price div 4;
 end;
