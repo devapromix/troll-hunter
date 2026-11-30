@@ -1598,6 +1598,8 @@ begin
       Exit(LType in PotionTypeItems);
     smVenoms:
       Exit(LType in VenomTypeItems);
+    smGems:
+      Exit(LType in GemTypeItems);
   end;
   if LType in PotionTypeItems + VenomTypeItems then
     Exit;

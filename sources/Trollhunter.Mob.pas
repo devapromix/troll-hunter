@@ -438,7 +438,7 @@ const
     // General Buyer (Cellar)
     (Symbol: '@'; Boss: False; Maps: [deGray_Cave]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clLightGray;
-    NPCShops: [shGem]; NPCActions: [naSell]));
+    NPCShops: [shGem]; NPCActions: [naSell, naSellGems]));
 
 type
   TForce = (fcAlly, fcEnemy, fcNPC);
