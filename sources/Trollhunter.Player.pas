@@ -1688,23 +1688,51 @@ end;
 
 procedure TPlayer.Buy(Index: Int);
 var
-  FItem: Item;
+  FItem, LGoldItem: Item;
+  I, LRemainingCost, LFreedSlots, LFreeSlots, LCapacity: Int;
 begin
-  if (Items_Inventory_GetCount() >= ItemMax) then
+  if IsDead or (Index < 0) or
+    (Index >= Shops.Shop[Shops.Current].Count) then
+    Exit;
+  FItem := Shops.Shop[Shops.Current].GetItem(Index);
+  if (FItem.Amount <= 0) or (FItem.Stack <= 0) or (FItem.Price <= 0) then
+    Exit;
+  if Items_Inventory_GetItemAmount(Ord(itmGold)) < FItem.Price then
+  begin
+    MsgLog.Add('You need more gold.');
+    Exit;
+  end;
+
+  // Match the reverse inventory order used when taking payment.
+  LRemainingCost := FItem.Price;
+  LFreedSlots := 0;
+  for I := Items_Inventory_GetCount() - 1 downto 0 do
+  begin
+    if LRemainingCost <= 0 then
+      Break;
+    LGoldItem := Items_Inventory_GetItem(I);
+    if LGoldItem.ItemID <> Ord(itmGold) then
+      Continue;
+    if LGoldItem.Amount <= LRemainingCost then
+      Inc(LFreedSlots);
+    Dec(LRemainingCost, Math.Min(LRemainingCost, LGoldItem.Amount));
+  end;
+
+  LFreeSlots := Items_Inventory_GetSlotCount() - Items_Inventory_GetCount();
+  LCapacity := Items_Inventory_GetCapacity(FItem) +
+    (Math.Max(0, LFreeSlots + LFreedSlots) - Math.Max(0, LFreeSlots)) *
+    FItem.Stack;
+  if FItem.Amount > LCapacity then
   begin
     MsgLog.Add('Your backpack is full!');
     Exit;
   end;
-  FItem := Shops.Shop[Shops.Current].GetItem(Index);
-  if (Items_Inventory_DeleteItemAmount(Ord(itmGold), FItem.Price) > 0) then
-  begin
-    MsgLog.Add(Format('You bought %s (-%d gold).',
-      [Items.GetNameThe(FItem), FItem.Price]));
-    Items_Inventory_AppendItem(FItem);
-    Self.Calc;
-  end
-  else
-    MsgLog.Add('You need more gold.');
+  if Items_Inventory_DeleteItemAmount(Ord(itmGold), FItem.Price) <= 0 then
+    Exit;
+  Items_Inventory_AppendItem(FItem);
+  MsgLog.Add(Format('You bought %s (-%d gold).',
+    [Items.GetNameThe(FItem), FItem.Price]));
+  Self.Calc;
 end;
 
 procedure TPlayer.ReceiveHealing;
