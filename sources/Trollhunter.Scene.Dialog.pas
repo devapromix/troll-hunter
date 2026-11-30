@@ -76,6 +76,8 @@ var
         Result := 'I want to sell something';
       naSellPotions:
         Result := 'I want to sell potions and elixirs';
+      naSellVenoms:
+        Result := 'I want to sell venoms';
       naBuyArrows:
         begin
           LValue := Player.GetArrowsToBuy;
@@ -143,12 +145,17 @@ var
         end;
       naSell:
         begin
-          Player.SellPotionsOnly := False;
+          Player.SellMode := smGeneral;
           Scenes.SetScene(scSell);
         end;
       naSellPotions:
         begin
-          Player.SellPotionsOnly := True;
+          Player.SellMode := smPotions;
+          Scenes.SetScene(scSell);
+        end;
+      naSellVenoms:
+        begin
+          Player.SellMode := smVenoms;
           Scenes.SetScene(scSell);
         end;
       naBuyArrows:

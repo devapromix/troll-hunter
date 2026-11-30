@@ -508,10 +508,14 @@ end;
 
 procedure TSceneSell.Render;
 begin
-  if Player.SellPotionsOnly then
-    UI.Title('Selling potions and elixirs ' + UI.GoldLeft(Player.Gold))
+  case Player.SellMode of
+    smPotions:
+      UI.Title('Selling potions and elixirs ' + UI.GoldLeft(Player.Gold));
+    smVenoms:
+      UI.Title('Selling venoms ' + UI.GoldLeft(Player.Gold));
   else
     UI.Title('Selling items ' + UI.GoldLeft(Player.Gold));
+  end;
 
   UI.FromAToZ;
   Items.RenderInventory(ptSell);

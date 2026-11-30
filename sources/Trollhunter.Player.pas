@@ -68,7 +68,7 @@ type
     FRace: TRaceEnum;
     FClass: TClassEnum;
     FItemIsSell: Boolean;
-    FSellPotionsOnly: Boolean;
+    FSellMode: TSellMode;
     FItemIsDrop: boolean;
     FItemIndex: Int;
     FItemAmount: Int;
@@ -106,7 +106,7 @@ type
     property Killer: string read FKiller write FKiller;
     property IsRest: boolean read FIsRest write FIsRest;
     property ItemIsSell: Boolean read FItemIsSell;
-    property SellPotionsOnly: Boolean read FSellPotionsOnly write FSellPotionsOnly;
+    property SellMode: TSellMode read FSellMode write FSellMode;
     property ItemIsDrop: boolean read FItemIsDrop write FItemIsDrop;
     property ItemIndex: Int read FItemIndex write FItemIndex;
     property ItemAmount: Int read FItemAmount write FItemAmount;
@@ -1216,7 +1216,7 @@ begin
   Skills.Clear();
   Spellbook.Clear();
   FItemIsSell := False;
-  FSellPotionsOnly := False;
+  FSellMode := smGeneral;
   Items_Inventory_Clear();
   Self.Empty;
   Attributes.SetValue(atSat, SatiatedMax);
@@ -1593,9 +1593,13 @@ begin
   LType := ItemBase[TItemEnum(AItem.ItemID)].ItemType;
   if LType in CorpseTypeItems + CoinTypeItems then
     Exit;
-  if LType in PotionTypeItems + FlaskTypeItems then
-    Exit(SellPotionsOnly);
-  if SellPotionsOnly then
+  case SellMode of
+    smPotions:
+      Exit(LType in PotionTypeItems);
+    smVenoms:
+      Exit(LType in VenomTypeItems);
+  end;
+  if LType in PotionTypeItems + VenomTypeItems then
     Exit;
   if (AItem.Stack > 1) and not (LType in ScrollTypeItems) then
     Exit;

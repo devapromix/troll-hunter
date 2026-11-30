@@ -433,7 +433,7 @@ const
     // Weapon Trader (Cellar)
     (Symbol: '@'; Boss: False; Maps: [deGray_Cave]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clLightRed;
-    NPCShops: [shDaggers, shVenoms]; NPCActions: []),
+    NPCShops: [shDaggers, shVenoms]; NPCActions: [naSellVenoms]),
 
     // General Buyer (Cellar)
     (Symbol: '@'; Boss: False; Maps: [deGray_Cave]; MaxLife: 100; Level: 10;
