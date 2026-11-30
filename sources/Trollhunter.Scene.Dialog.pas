@@ -81,9 +81,9 @@ var
       naSellGems:
         Result := 'I want to sell gems';
       naSellMagic:
-        Result := 'I want to sell orbs and magic stones';
+        Result := 'I want to sell books, staves, wands, orbs and magic stones';
       naSellRunes:
-        Result := 'I want to sell runes';
+        Result := 'I want to sell scrolls and runes';
       naBuyArrows:
         begin
           LValue := Player.GetArrowsToBuy;

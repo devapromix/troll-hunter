@@ -1601,13 +1601,14 @@ begin
     smGems:
       Exit(LType in GemTypeItems);
     smMagic:
-      Exit(LType in MagicTypeItems);
+      Exit(LType in MagicTypeItems + BookTypeItems + MagicWeaponTypeItems);
     smRunes:
-      Exit(LType in RuneTypeItems);
+      Exit(LType in RuneTypeItems + ScrollTypeItems);
   end;
-  if LType in PotionTypeItems + VenomTypeItems then
+  if LType in PotionTypeItems + VenomTypeItems + MagicTypeItems +
+    RuneTypeItems + ScrollTypeItems + BookTypeItems + MagicWeaponTypeItems then
     Exit;
-  if (AItem.Stack > 1) and not (LType in ScrollTypeItems) then
+  if AItem.Stack > 1 then
     Exit;
   Result := True;
 end;
