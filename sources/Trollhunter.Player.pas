@@ -67,6 +67,8 @@ type
     FWeaponSkill: TSkillEnum;
     FRace: TRaceEnum;
     FClass: TClassEnum;
+    FItemIsSell: Boolean;
+    FSellPotionsOnly: Boolean;
     FItemIsDrop: boolean;
     FItemIndex: Int;
     FItemAmount: Int;
@@ -103,6 +105,8 @@ type
     property Gold: Int read FGold write FGold;
     property Killer: string read FKiller write FKiller;
     property IsRest: boolean read FIsRest write FIsRest;
+    property ItemIsSell: Boolean read FItemIsSell;
+    property SellPotionsOnly: Boolean read FSellPotionsOnly write FSellPotionsOnly;
     property ItemIsDrop: boolean read FItemIsDrop write FItemIsDrop;
     property ItemIndex: Int read FItemIndex write FItemIndex;
     property ItemAmount: Int read FItemAmount write FItemAmount;
@@ -113,7 +117,7 @@ type
     property HRace: TRaceEnum read FRace write FRace;
     property HClass: TClassEnum read FClass write FClass;
     property Talents: TTalents read FTalents write FTalents;
-    procedure SetAmountScene(IsDrop: boolean; Index, Amount: Int);
+    procedure SetAmountScene(IsDrop: boolean; Index, Amount: Int; IsSell: Boolean = False);
     property Gender: TGender read FGender write FGender;
     procedure Render(AX, AY: UInt);
     procedure Move(Dir: TDirectionEnum);
@@ -161,7 +165,9 @@ type
     function AbsorbManaShieldDamage(const ADamage: UInt): UInt;
     procedure Equip(Index: Int);
     procedure UnEquip(Index: Int);
+    function CanSellItem(const AItem: Item): Boolean;
     procedure Sell(Index: Int);
+    procedure SellAmount(Index: Int);
     procedure RepairItem(Index: Int);
     procedure PoisonItem(Index: Int);
     procedure DisenchantItem(Index: Int);
@@ -1208,6 +1214,8 @@ begin
   inherited Clear();
   Skills.Clear();
   Spellbook.Clear();
+  FItemIsSell := False;
+  FSellPotionsOnly := False;
   Items_Inventory_Clear();
   Self.Empty;
   Attributes.SetValue(atSat, SatiatedMax);
@@ -1565,23 +1573,88 @@ begin
   end;
 end;
 
+function TPlayer.CanSellItem(const AItem: Item): Boolean;
+var
+  LType: TItemType;
+begin
+  Result := False;
+  if (AItem.Equipment > 0) or (AItem.Identify = 0) or (AItem.Prefix = 0) or
+    (AItem.Amount <= 0) or (AItem.Price div 4 <= 0) then
+    Exit;
+  LType := ItemBase[TItemEnum(AItem.ItemID)].ItemType;
+  if LType in CorpseTypeItems + CoinTypeItems then
+    Exit;
+  if LType in PotionTypeItems + FlaskTypeItems then
+    Exit(SellPotionsOnly);
+  if SellPotionsOnly then
+    Exit;
+  if (AItem.Stack > 1) and not (LType in ScrollTypeItems) then
+    Exit;
+  Result := True;
+end;
+
 procedure TPlayer.Sell(Index: Int);
 var
-  Value: Int;
   FItem: Item;
 begin
-  if not Items_Inventory_IndexInRange(Index) then Exit;
-  FItem := Items_Inventory_GetItem(Index);
-  if ((FItem.Equipment > 0) or Items.ChItem(FItem)) then
+  if IsDead or not Items_Inventory_IndexInRange(Index) then
     Exit;
-  if (Items_Inventory_DeleteItem(Index, FItem) > 0) then
+  FItem := Items_Inventory_GetItem(Index);
+  if not CanSellItem(FItem) then
   begin
-    Value := FItem.Price div 4;
-    Items.AddItemToInv(itmGold, Value);
-    MsgLog.Add(Format('You sold %s (+%d gold).', [Items.GetNameThe(FItem), Value]));
+    MsgLog.Add('This trader does not buy this item.');
+    Exit;
   end;
+  if FItem.Amount > 1 then
+  begin
+    SetAmountScene(False, Index, FItem.Amount, True);
+    Exit;
+  end;
+  ItemAmount := 1;
+  SellAmount(Index);
+end;
+
+procedure TPlayer.SellAmount(Index: Int);
+var
+  FItem, LSoldItem, LGoldItem: Item;
+  LAmount, LGold, LPaymentCapacity: Int;
+begin
+  if IsDead or not Items_Inventory_IndexInRange(Index) then
+    Exit;
+  FItem := Items_Inventory_GetItem(Index);
+  if not CanSellItem(FItem) then
+  begin
+    MsgLog.Add('This trader does not buy this item.');
+    Exit;
+  end;
+  LAmount := Math.EnsureRange(ItemAmount, 1, FItem.Amount);
+  LGold := (FItem.Price div 4) * LAmount;
+  Items.Make(Ord(itmGold), LGoldItem);
+  LPaymentCapacity := Items_Inventory_GetCapacity(LGoldItem);
+  if (LAmount = FItem.Amount) and
+    (Items_Inventory_GetCount() <= Items_Inventory_GetSlotCount()) then
+    Inc(LPaymentCapacity, LGoldItem.Stack);
+  if LGold > LPaymentCapacity then
+  begin
+    MsgLog.Add('There is no room for the payment in your backpack.');
+    Exit;
+  end;
+  LSoldItem := FItem;
+  LSoldItem.Amount := LAmount;
+  Dec(FItem.Amount, LAmount);
+  if Items_Inventory_SetItem(Index, FItem) <= 0 then
+    Exit;
+  Items.AddItemToInv(itmGold, LGold);
+  if LAmount = 1 then
+    MsgLog.Add(Format('You sold %s (+%d gold).',
+      [Items.GetNameThe(LSoldItem), LGold]))
+  else
+    MsgLog.Add(Format('You sold %s (%dx, +%d gold).',
+      [Items.GetNameThe(LSoldItem), LAmount, LGold]));
   Self.Calc;
   Wait;
+  if not IsDead then
+    Scenes.SetScene(scSell);
 end;
 
 procedure TPlayer.BreakItem();
@@ -2301,8 +2374,10 @@ begin
   SatPerTurn := 2;
 end;
 
-procedure TPlayer.SetAmountScene(IsDrop: boolean; Index, Amount: Int);
+procedure TPlayer.SetAmountScene(IsDrop: boolean; Index, Amount: Int;
+  IsSell: Boolean = False);
 begin
+  FItemIsSell := IsSell;
   ItemIsDrop := IsDrop;
   ItemIndex := Index;
   ItemAmount := Amount;

@@ -1972,10 +1972,10 @@ type
       PriceType: TPriceType = ptNone): string;
     function GetSlotName(const SlotType: TSlotType): string;
     procedure AddItemToInv(Index: Int = 0; AFlag: boolean = False); overload;
-    procedure AddItemToInv(AItemEnum: TItemEnum; AAmount: UInt = 1;
+    procedure AddItemToInv(AItemEnum: TItemEnum; AAmount: Int = 1;
       EqFlag: boolean = False; IdFlag: boolean = False; SufID: UInt = 0); overload;
     function GetInventory: string;
-    function GetPrice(Price: UInt; F: boolean = False): string;
+    function GetPrice(Price: Int; F: boolean = False): string;
     function GetLevel(L: UInt): string;
     function GetInfo(Sign: string; Value: UInt; Color: string;
       RareColor: string = ''; AIgnoreAvailability: boolean = False): string;
@@ -2630,7 +2630,7 @@ begin
     Terminal.GetColorFromIni('Equip'));
 end;
 
-function TItems.GetPrice(Price: UInt; F: boolean = False): string;
+function TItems.GetPrice(Price: Int; F: boolean = False): string;
 var
   Color: string;
 begin
@@ -2791,11 +2791,11 @@ begin
       ptSell:
       begin
         S := T;
-        if ((AItem.Price > 1) and not ChItem(AItem)) then
+        if Player.CanSellItem(AItem) then
         begin
-          S := GetPrice(AItem.Price div 4, True);
+          S := GetPrice((AItem.Price div 4) * AItem.Amount, True);
           if (AItem.Equipment > 0) then
-            S := GetRedPrice(AItem.Price div 4);
+            S := GetRedPrice((AItem.Price div 4) * AItem.Amount);
         end;
       end;
       ptBuy:
@@ -2956,13 +2956,13 @@ begin
   end;
 end;
 
-procedure TItems.AddItemToInv(AItemEnum: TItemEnum; AAmount: UInt = 1;
+procedure TItems.AddItemToInv(AItemEnum: TItemEnum; AAmount: Int = 1;
   EqFlag: boolean = False; IdFlag: boolean = False; SufID: UInt = 0);
 var
   FItem, LRemainingItem: Item;
   LAmount, LX, LY: Int;
 begin
-  if (AAmount = 0) then
+  if (AAmount <= 0) then
     Exit;
   Make(Ord(AItemEnum), FItem);
   FItem.Amount := AAmount;

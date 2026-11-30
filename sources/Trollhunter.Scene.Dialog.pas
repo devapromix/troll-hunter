@@ -74,6 +74,8 @@ var
         Result := 'Can you repair my gear?';
       naSell:
         Result := 'I want to sell something';
+      naSellPotions:
+        Result := 'I want to sell potions and elixirs';
       naBuyArrows:
         begin
           LValue := Player.GetArrowsToBuy;
@@ -140,7 +142,15 @@ var
           Scenes.SetScene(scRepair, scDialog);
         end;
       naSell:
-        Scenes.SetScene(scSell);
+        begin
+          Player.SellPotionsOnly := False;
+          Scenes.SetScene(scSell);
+        end;
+      naSellPotions:
+        begin
+          Player.SellPotionsOnly := True;
+          Scenes.SetScene(scSell);
+        end;
       naBuyArrows:
         Player.BuyArrows;
       naIdentify:

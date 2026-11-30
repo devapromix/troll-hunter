@@ -423,7 +423,7 @@ const
     // Healer
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clGreen;
-    NPCShops: [shHealer]; NPCActions: [naHeal]),
+    NPCShops: [shHealer]; NPCActions: [naHeal, naSellPotions]),
 
     // Arcane Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;

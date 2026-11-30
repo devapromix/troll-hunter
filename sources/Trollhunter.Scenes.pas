@@ -452,7 +452,7 @@ var
 begin
   UI.Title('Enter amount');
 
-  if Player.ItemIsDrop then
+  if Player.ItemIsDrop or Player.ItemIsSell then
     FItem := Items_Inventory_GetItem(Player.ItemIndex)
   else
     FItem := Items_Dungeon_GetMapItemXY(Ord(Map.Current), Player.ItemIndex,
@@ -462,6 +462,10 @@ begin
 
   Terminal.Print(CX, CY, Format('%d/%dx', [Player.ItemAmount, FItem.Amount]),
     TK_ALIGN_LEFT);
+
+  if Player.ItemIsSell then
+    Terminal.Print(CX, CY + 1, Format('Sell for %d gold',
+      [(FItem.Price div 4) * Player.ItemAmount]));
 
   AddKey('Esc', 'Close');
   AddKey('UP/W', 'More');
@@ -480,10 +484,15 @@ procedure TSceneAmount.Update(var Key: UInt);
 begin
   case Key of
     TK_ESCAPE: // Close
-      Scenes.SetScene(scGame);
+      if Player.ItemIsSell then
+        Scenes.SetScene(scSell)
+      else
+        Scenes.SetScene(scGame);
     TK_ENTER, TK_KP_ENTER:
     begin
-      if Player.ItemIsDrop then
+      if Player.ItemIsSell then
+        Player.SellAmount(Player.ItemIndex)
+      else if Player.ItemIsDrop then
         Player.DropAmount(Player.ItemIndex)
       else
         Player.PickUpAmount(Player.ItemIndex);
@@ -499,7 +508,10 @@ end;
 
 procedure TSceneSell.Render;
 begin
-  UI.Title('Selling items' + ' ' + UI.GoldLeft(Player.Gold));
+  if Player.SellPotionsOnly then
+    UI.Title('Selling potions and elixirs ' + UI.GoldLeft(Player.Gold))
+  else
+    UI.Title('Selling items ' + UI.GoldLeft(Player.Gold));
 
   UI.FromAToZ;
   Items.RenderInventory(ptSell);
