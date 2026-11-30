@@ -81,7 +81,9 @@ var
       naSellGems:
         Result := 'I want to sell gems';
       naSellMagic:
-        Result := 'I want to sell orbs, magic stones and runes';
+        Result := 'I want to sell orbs and magic stones';
+      naSellRunes:
+        Result := 'I want to sell runes';
       naBuyArrows:
         begin
           LValue := Player.GetArrowsToBuy;
@@ -170,6 +172,11 @@ var
       naSellMagic:
         begin
           Player.SellMode := smMagic;
+          Scenes.SetScene(scSell);
+        end;
+      naSellRunes:
+        begin
+          Player.SellMode := smRunes;
           Scenes.SetScene(scSell);
         end;
       naBuyArrows:
