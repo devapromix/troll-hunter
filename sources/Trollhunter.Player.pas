@@ -1600,6 +1600,8 @@ begin
       Exit(LType in VenomTypeItems);
     smGems:
       Exit(LType in GemTypeItems);
+    smMagic:
+      Exit(LType in MagicTypeItems + RuneTypeItems);
   end;
   if LType in PotionTypeItems + VenomTypeItems then
     Exit;

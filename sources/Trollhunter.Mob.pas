@@ -392,7 +392,7 @@ const
     // Magic Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clBlue;
-    NPCShops: [shScrolls, shMana, shJewelry]; NPCActions: []),
+    NPCShops: [shScrolls, shMana, shJewelry]; NPCActions: [naSellMagic]),
 
     // Armor Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
@@ -428,7 +428,7 @@ const
     // Arcane Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clBlue;
-    NPCShops: [shStaves, shWands, shBooks]; NPCActions: []),
+    NPCShops: [shStaves, shWands, shBooks]; NPCActions: [naSellMagic]),
 
     // Weapon Trader (Cellar)
     (Symbol: '@'; Boss: False; Maps: [deGray_Cave]; MaxLife: 100; Level: 10;

@@ -15,8 +15,8 @@ type
     shJewelry, shGem, shQuivers, shStaves, shWands, shBooks, shBows,
     shDaggers, shVenoms);
 
-  TNPCActionEnum = (naHeal, naRepair, naSell, naBuyArrows, naIdentify, naSellPotions, naSellVenoms, naSellGems);
-  TSellMode = (smGeneral, smPotions, smVenoms, smGems);
+  TNPCActionEnum = (naHeal, naRepair, naSell, naBuyArrows, naIdentify, naSellPotions, naSellVenoms, naSellGems, naSellMagic);
+  TSellMode = (smGeneral, smPotions, smVenoms, smGems, smMagic);
 
 implementation
 
