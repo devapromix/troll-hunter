@@ -2793,9 +2793,9 @@ begin
         S := T;
         if Player.CanSellItem(AItem) then
         begin
-          S := GetPrice((AItem.Price div 4) * AItem.Amount, True);
+          S := GetPrice(Player.GetSellPrice(AItem) * AItem.Amount, True);
           if (AItem.Equipment > 0) then
-            S := GetRedPrice((AItem.Price div 4) * AItem.Amount);
+            S := GetRedPrice(Player.GetSellPrice(AItem) * AItem.Amount);
         end;
       end;
       ptBuy:

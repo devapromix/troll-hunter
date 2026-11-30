@@ -165,6 +165,7 @@ type
     function AbsorbManaShieldDamage(const ADamage: UInt): UInt;
     procedure Equip(Index: Int);
     procedure UnEquip(Index: Int);
+    function GetSellPrice(const AItem: Item): Int;
     function CanSellItem(const AItem: Item): Boolean;
     procedure Sell(Index: Int);
     procedure SellAmount(Index: Int);
@@ -1573,13 +1574,21 @@ begin
   end;
 end;
 
+function TPlayer.GetSellPrice(const AItem: Item): Int;
+begin
+  if (AItem.Identify = 0) or (AItem.Prefix = 0) then
+    Result := ItemBase[TItemEnum(AItem.ItemID)].Price div 10
+  else
+    Result := AItem.Price div 4;
+end;
+
 function TPlayer.CanSellItem(const AItem: Item): Boolean;
 var
   LType: TItemType;
 begin
   Result := False;
-  if (AItem.Equipment > 0) or (AItem.Identify = 0) or (AItem.Prefix = 0) or
-    (AItem.Amount <= 0) or (AItem.Price div 4 <= 0) then
+  if (AItem.Equipment > 0) or
+    (AItem.Amount <= 0) or (GetSellPrice(AItem) <= 0) then
     Exit;
   LType := ItemBase[TItemEnum(AItem.ItemID)].ItemType;
   if LType in CorpseTypeItems + CoinTypeItems then
@@ -1628,7 +1637,7 @@ begin
     Exit;
   end;
   LAmount := Math.EnsureRange(ItemAmount, 1, FItem.Amount);
-  LGold := (FItem.Price div 4) * LAmount;
+  LGold := GetSellPrice(FItem) * LAmount;
   Items.Make(Ord(itmGold), LGoldItem);
   LPaymentCapacity := Items_Inventory_GetCapacity(LGoldItem);
   if (LAmount = FItem.Amount) and

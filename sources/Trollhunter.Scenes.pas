@@ -465,7 +465,7 @@ begin
 
   if Player.ItemIsSell then
     Terminal.Print(CX, CY + 1, Format('Sell for %d gold',
-      [(FItem.Price div 4) * Player.ItemAmount]));
+      [Player.GetSellPrice(FItem) * Player.ItemAmount]));
 
   AddKey('Esc', 'Close');
   AddKey('UP/W', 'More');
