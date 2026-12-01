@@ -1599,7 +1599,7 @@ begin
     smVenoms:
       Exit(LType in VenomTypeItems);
     smGems:
-      Exit(LType in GemTypeItems);
+      Exit(LType in GemTypeItems + [itTrophy]);
     smMagic:
       Exit(LType in MagicTypeItems + BookTypeItems + MagicWeaponTypeItems);
     smRunes:

@@ -514,7 +514,7 @@ begin
     smVenoms:
       UI.Title('Selling venoms ' + UI.GoldLeft(Player.Gold));
     smGems:
-      UI.Title('Selling gems ' + UI.GoldLeft(Player.Gold));
+      UI.Title('Selling gems and trophies ' + UI.GoldLeft(Player.Gold));
     smMagic:
       UI.Title('Selling books, staves, wands, orbs and magic stones ' + UI.GoldLeft(Player.Gold));
     smRunes:

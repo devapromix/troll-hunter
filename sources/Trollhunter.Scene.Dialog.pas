@@ -79,7 +79,7 @@ var
       naSellVenoms:
         Result := 'I want to sell venoms';
       naSellGems:
-        Result := 'I want to sell gems';
+        Result := 'I want to sell gems and trophies';
       naSellMagic:
         Result := 'I want to sell books, staves, wands, orbs and magic stones';
       naSellRunes:
