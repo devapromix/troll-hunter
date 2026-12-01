@@ -407,7 +407,7 @@ const
     // Tavern Owner
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; );
-    Color: clLightYellow; NPCShops: [shFoods, shTavern]; NPCActions: []),
+    Color: clLightYellow; NPCShops: [shFoods, shTavern]; NPCActions: [naSellFood]),
 
     // Armor, Shields, Weapons and Sell Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;

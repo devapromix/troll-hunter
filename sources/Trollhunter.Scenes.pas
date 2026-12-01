@@ -519,6 +519,8 @@ begin
       UI.Title('Selling books, staves, wands, orbs and magic stones ' + UI.GoldLeft(Player.Gold));
     smRunes:
       UI.Title('Selling scrolls and runes ' + UI.GoldLeft(Player.Gold));
+    smFood:
+      UI.Title('Selling food ' + UI.GoldLeft(Player.Gold));
   else
     UI.Title('Selling items ' + UI.GoldLeft(Player.Gold));
   end;

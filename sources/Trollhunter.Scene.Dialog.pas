@@ -84,6 +84,8 @@ var
         Result := 'I want to sell books, staves, wands, orbs and magic stones';
       naSellRunes:
         Result := 'I want to sell scrolls and runes';
+      naSellFood:
+        Result := 'I want to sell food';
       naBuyArrows:
         begin
           LValue := Player.GetArrowsToBuy;
@@ -177,6 +179,11 @@ var
       naSellRunes:
         begin
           Player.SellMode := smRunes;
+          Scenes.SetScene(scSell);
+        end;
+      naSellFood:
+        begin
+          Player.SellMode := smFood;
           Scenes.SetScene(scSell);
         end;
       naBuyArrows:

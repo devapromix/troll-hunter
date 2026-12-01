@@ -1604,6 +1604,8 @@ begin
       Exit(LType in MagicTypeItems + BookTypeItems + MagicWeaponTypeItems);
     smRunes:
       Exit(LType in RuneTypeItems + ScrollTypeItems);
+    smFood:
+      Exit(LType in FoodTypeItems);
   end;
   if LType in PotionTypeItems + VenomTypeItems + MagicTypeItems +
     RuneTypeItems + ScrollTypeItems + BookTypeItems + MagicWeaponTypeItems then
