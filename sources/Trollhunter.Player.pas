@@ -144,6 +144,7 @@ type
     procedure FireModeExit;
     procedure FireModeSwitch(ADir: Int);
     function FireModeTarget: Int;
+    function WeaponFireRange: UInt;
     function FireRange: UInt;
     function RangedMinDamage: UInt;
     function RangedMaxDamage: UInt;
@@ -954,10 +955,24 @@ begin
   Self.BuildFireTargets(Self.Vision);
 end;
 
+function TPlayer.WeaponFireRange: UInt;
+var
+  LIndex: Int;
+  LWeapon: Item;
+begin
+  Result := 4 + ((FBowLevel + 1) div 2);
+  LIndex := GetEquippedIndex(stRanged);
+  if LIndex < 0 then
+    Exit;
+  LWeapon := Items_Inventory_GetItem(LIndex);
+  if ItemBase[TItemEnum(LWeapon.ItemID)].ItemType in BowTypeItems then
+    Inc(Result, Talents.GetLevel(tlLong_Range) +
+      Talents.GetLevel(tlElven_Marksman));
+end;
+
 function TPlayer.FireRange: UInt;
 begin
-  Result := Math.Min(Self.Vision, 4 + ((FBowLevel + 1) div 2) +
-    Talents.GetLevel(tlLong_Range) + Talents.GetLevel(tlElven_Marksman));
+  Result := Math.Min(Self.Vision, WeaponFireRange);
 end;
 
 function TPlayer.RangedMinDamage: UInt;

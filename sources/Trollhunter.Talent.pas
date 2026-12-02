@@ -104,11 +104,11 @@ const
     // Long Range
     (Level: 3; MaxLevel: 5; Effects: []; Classes: [clRanger];
     Races: AllRaces;
-    Description: 'Increases the distance you can hit a target with a bow'),
+    Description: 'Your arrows fly farther, striking foes within sight'),
 
     // Elven Marksman
     (Level: 4; MaxLevel: 1; Effects: []; Classes: [clRanger]; Races: [rcElf];
-    Description: 'The keen eyes of the elves let their archers strike from further away'),
+    Description: 'Elven skill lets your arrows reach more distant foes within sight'),
 
     // Bodybuilding
     (Level: 3; MaxLevel: 5; Effects: [efPrmBodybuilding]; Classes: [clWarrior];

@@ -144,8 +144,8 @@ begin
       Player.RangedMinDamage, RangedMinDamageMax);
     Add('Max Ranged Damage', UI.Icon(icSword) + UI.Icon(icVision), 'Darker Yellow',
       Player.RangedMaxDamage, RangedMaxDamageMax);
-    Add('Range', UI.Icon(icVision), 'Vision',
-      Player.FireRange, VisionMax);
+    Add('Range (sight/weapon)', UI.Icon(icVision), 'Vision',
+      Player.FireRange, Player.WeaponFireRange);
   end;
 
   // Quick Spell
