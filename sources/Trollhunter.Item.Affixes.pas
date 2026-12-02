@@ -109,505 +109,2129 @@ const
 const
   SuffixBase: array [TSuffixEnum] of TSuffixBase = (
     // None
-    (),
+    (
+    Level: (Min: 0; Max: 0);
+    Price: 0;
+    Occurence: [];
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Radiance (Vision I)
-    (Level: (Min: 1; Max: 15); Price: 1000; Occurence: JewelryTypeItems),
+    (Level: (Min: 1; Max: 15); Price: 1000; Occurence: JewelryTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Sun (Vision II)
-    (Level: (Min: 1; Max: 15); Price: 1000; Occurence: JewelryTypeItems; Rare: True),
+    (Level: (Min: 1; Max: 15); Price: 1000; Occurence: JewelryTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: True;
+    Effects: [];
+    ),
 
     // of Minor Healing (Flask I)
     (Level: (Min: 1; Max: 1); Price: 0; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
     Effects: [efLife]; ),
     // of Healing (Flask I - XII)
     (Level: (Min: 1; Max: 15); Price: 0; Occurence: FlaskTypeItems;
-    Value: (Min: 1; Max: 9); Effects: [efLife]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efLife]; ),
     // of Minor Mana (Flask I)
     (Level: (Min: 1; Max: 1); Price: 0; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
     Effects: [efMana]; ),
     // of Mana (Flask I - XII)
     (Level: (Min: 1; Max: 15); Price: 0; Occurence: FlaskTypeItems;
-    Value: (Min: 1; Max: 9); Effects: [efMana]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efMana]; ),
     // of Rejuvenation (Flask I - XII)
     (Level: (Min: 1; Max: 15); Price: 45; Occurence: FlaskTypeItems;
-    Value: (Min: 1; Max: 9); Effects: [efLife, efMana]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efLife, efMana]; ),
     // of Fortifying (Flask I)
     (Level: (Min: 1; Max: 1); Price: 75; Occurence: FlaskTypeItems;
-    Value: (Min: 0; Max: 0); Effects: [efCureWeak]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0); PrmValue: 0;
+    Rare: False;
+    Effects: [efCureWeak]; ),
     // of Antidote (Flask I - XII)
     (Level: (Min: 1; Max: 15); Price: 65; Occurence: FlaskTypeItems;
-    Value: (Min: 1; Max: 9); Effects: [efCurePoison]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efCurePoison]; ),
     // of Soothing (Flask I - XII)
     (Level: (Min: 1; Max: 15); Price: 20; Occurence: FlaskTypeItems;
-    Value: (Min: 1; Max: 9); Effects: [efLife, efMana, efFood]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efLife, efMana, efFood]; ),
     // of Poultice (Flask I - XII)
     (Level: (Min: 1; Max: 15); Price: 45; Occurence: FlaskTypeItems;
-    Value: (Min: 1; Max: 9); Effects: [efLife, efMana, efCurePoison]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efLife, efMana, efCurePoison]; ),
     // of Berserk (Flask I - XII)
     (Level: (Min: 1; Max: 15); Price: 25; Occurence: FlaskTypeItems;
-    Value: (Min: 1; Max: 9); Effects: [efBerserk]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efBerserk]; ),
 
     // (Perma Life I)
     (Level: (Min: 1; Max: 3); Price: 2000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 1; Rare: True; Effects: [efPrmLife]; ),
     // (Perma Life II)
     (Level: (Min: 2; Max: 5); Price: 3000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 2; Rare: True; Effects: [efPrmLife]; ),
     // (Perma Life III)
     (Level: (Min: 3; Max: 7); Price: 4000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 3; Rare: True; Effects: [efPrmLife]; ),
     // (Perma Life IV)
     (Level: (Min: 4; Max: 9); Price: 5000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 4; Rare: True; Effects: [efPrmLife]; ),
     // of the Greatwolf (Perma Life V)
     (Level: (Min: 5; Max: 11); Price: 6000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 5; Rare: True; Effects: [efPrmLife]; ),
     // of the Ogre (Perma Life VI)
     (Level: (Min: 6; Max: 13); Price: 7000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 6; Rare: True; Effects: [efPrmLife]; ),
     // of the Troll (Perma Life VII)
     (Level: (Min: 7; Max: 15); Price: 8000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 7; Rare: True; Effects: [efPrmLife]; ),
 
     // (Perma Mana I)
     (Level: (Min: 1; Max: 3); Price: 2000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 1; Rare: True; Effects: [efPrmMana]; ),
     // (Perma Mana II)
     (Level: (Min: 1; Max: 5); Price: 3000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 2; Rare: True; Effects: [efPrmMana]; ),
     // (Perma Mana III)
     (Level: (Min: 1; Max: 7); Price: 4000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 3; Rare: True; Effects: [efPrmMana]; ),
     // (Perma Mana IV)
     (Level: (Min: 1; Max: 9); Price: 5000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 4; Rare: True; Effects: [efPrmMana]; ),
     // (Perma Mana V)
     (Level: (Min: 1; Max: 11); Price: 6000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 5; Rare: True; Effects: [efPrmMana]; ),
     // (Perma Mana VI)
     (Level: (Min: 1; Max: 13); Price: 7000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 6; Rare: True; Effects: [efPrmMana]; ),
     // of the Unicorn (Perma Mana VII)
     (Level: (Min: 1; Max: 15); Price: 8000; Occurence: FlaskTypeItems;
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
     PrmValue: 7; Rare: True; Effects: [efPrmMana]; ),
 
     // of Blacksmith (Oil I)
     (Level: (Min: 1; Max: 3); Price: 100; Occurence: FlaskTypeItems;
-    Value: (Min: 5; Max: 9); Effects: [efRepair]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 5; Max: 9); PrmValue: 0;
+    Rare: False;
+    Effects: [efRepair]; ),
     // of Mastery (Oil II)
     (Level: (Min: 2; Max: 6); Price: 200; Occurence: FlaskTypeItems;
-    Value: (Min: 10; Max: 14); Effects: [efRepair]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 10; Max: 14); PrmValue: 0;
+    Rare: False;
+    Effects: [efRepair]; ),
     // of Sharpness (Oil III)
     (Level: (Min: 3; Max: 9); Price: 300; Occurence: FlaskTypeItems;
-    Value: (Min: 15; Max: 19); Effects: [efRepair]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 15; Max: 19); PrmValue: 0;
+    Rare: False;
+    Effects: [efRepair]; ),
     // of Fortitude (Oil VI)
     (Level: (Min: 4; Max: 12); Price: 400; Occurence: FlaskTypeItems;
-    Value: (Min: 20; Max: 24); Effects: [efRepair]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 20; Max: 24); PrmValue: 0;
+    Rare: False;
+    Effects: [efRepair]; ),
     // of Permanence (Oil V)
     (Level: (Min: 5; Max: 15); Price: 500; Occurence: FlaskTypeItems;
-    Value: (Min: 25; Max: 30); Rare: True; Effects: [efRepair]; ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 25; Max: 30); PrmValue: 0;
+    Rare: True; Effects: [efRepair]; ),
 
     // (Life I)
     (Level: (Min: 1; Max: 3); Price: 100; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 1; Max: 4); ),
+    Life: (Min: 1; Max: 4); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life II)
     (Level: (Min: 2; Max: 5); Price: 200; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 5; Max: 8); ),
+    Life: (Min: 5; Max: 8); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life III)
     (Level: (Min: 3; Max: 7); Price: 300; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 9; Max: 12); ),
+    Life: (Min: 9; Max: 12); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life IV)
     (Level: (Min: 4; Max: 9); Price: 400; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 13; Max: 16); ),
+    Life: (Min: 13; Max: 16); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life V)
     (Level: (Min: 5; Max: 11); Price: 500; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 17; Max: 20); ),
+    Life: (Min: 17; Max: 20); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life VI)
     (Level: (Min: 6; Max: 13); Price: 750; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 21; Max: 25); ),
+    Life: (Min: 21; Max: 25); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life VII)
     (Level: (Min: 7; Max: 15); Price: 1000; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 26; Max: 30); ),
+    Life: (Min: 26; Max: 30); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // (Mana I)
     (Level: (Min: 1; Max: 3); Price: 100; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 0; Max: 0); Mana: (Min: 1; Max: 4); ),
+    Life: (Min: 0; Max: 0); Mana: (Min: 1; Max: 4); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Mana II)
     (Level: (Min: 2; Max: 5); Price: 200; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 0; Max: 0); Mana: (Min: 5; Max: 8); ),
+    Life: (Min: 0; Max: 0); Mana: (Min: 5; Max: 8); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Mana III)
     (Level: (Min: 3; Max: 7); Price: 300; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 0; Max: 0); Mana: (Min: 9; Max: 12); ),
+    Life: (Min: 0; Max: 0); Mana: (Min: 9; Max: 12); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Mana IV)
     (Level: (Min: 4; Max: 9); Price: 400; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 0; Max: 0); Mana: (Min: 13; Max: 16); ),
+    Life: (Min: 0; Max: 0); Mana: (Min: 13; Max: 16); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Mana V)
     (Level: (Min: 5; Max: 11); Price: 500; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 0; Max: 0); Mana: (Min: 17; Max: 20); ),
+    Life: (Min: 0; Max: 0); Mana: (Min: 17; Max: 20); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Mana VI)
     (Level: (Min: 6; Max: 13); Price: 750; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 0; Max: 0); Mana: (Min: 21; Max: 25); ),
+    Life: (Min: 0; Max: 0); Mana: (Min: 21; Max: 25); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Mana VII)
     (Level: (Min: 7; Max: 15); Price: 1000; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 0; Max: 0); Mana: (Min: 26; Max: 30); ),
+    Life: (Min: 0; Max: 0); Mana: (Min: 26; Max: 30); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // (Life and Mana I)
     (Level: (Min: 1; Max: 3); Price: 150; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 1; Max: 3); Mana: (Min: 1; Max: 3); ),
+    Life: (Min: 1; Max: 3); Mana: (Min: 1; Max: 3); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life and Mana II)
     (Level: (Min: 2; Max: 5); Price: 300; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 4; Max: 6); Mana: (Min: 4; Max: 6); ),
+    Life: (Min: 4; Max: 6); Mana: (Min: 4; Max: 6); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life and Mana III)
     (Level: (Min: 3; Max: 7); Price: 500; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 7; Max: 9); Mana: (Min: 7; Max: 9); ),
+    Life: (Min: 7; Max: 9); Mana: (Min: 7; Max: 9); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life and Mana IV)
     (Level: (Min: 4; Max: 9); Price: 700; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 10; Max: 12); Mana: (Min: 10; Max: 12); ),
+    Life: (Min: 10; Max: 12); Mana: (Min: 10; Max: 12); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life and Mana V)
     (Level: (Min: 5; Max: 11); Price: 1000; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 13; Max: 17); Mana: (Min: 13; Max: 17); ),
+    Life: (Min: 13; Max: 17); Mana: (Min: 13; Max: 17); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life and Mana VI)
     (Level: (Min: 6; Max: 13); Price: 1500; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 18; Max: 23); Mana: (Min: 18; Max: 23); ),
+    Life: (Min: 18; Max: 23); Mana: (Min: 18; Max: 23); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Life and Mana VII)
     (Level: (Min: 7; Max: 15); Price: 2000; Occurence: DefenseTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
     Damage: (MinDamage: (Min: 0; Max: 0; ); MaxDamage: (Min: 0; Max: 0; ));
-    Life: (Min: 24; Max: 30); Mana: (Min: 23; Max: 30); ),
+    Life: (Min: 24; Max: 30); Mana: (Min: 23; Max: 30); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // (Defense I)
     (Level: (Min: 1; Max: 3); Price: 100; Occurence: DefenseTypeItems;
-    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 1; Max: 4); ),
+    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 1; Max: 4); 
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Defense II)
     (Level: (Min: 2; Max: 5); Price: 200; Occurence: DefenseTypeItems;
-    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 5; Max: 8); ),
+    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 5; Max: 8); 
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Defense III)
     (Level: (Min: 3; Max: 7); Price: 300; Occurence: DefenseTypeItems;
-    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 9; Max: 12); ),
+    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 9; Max: 12); 
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Defense IV)
     (Level: (Min: 4; Max: 9); Price: 400; Occurence: DefenseTypeItems;
-    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 11; Max: 16); ),
+    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 11; Max: 16); 
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Defense V)
     (Level: (Min: 5; Max: 11); Price: 500; Occurence: DefenseTypeItems;
-    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 17; Max: 20); ),
+    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 17; Max: 20); 
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Defense VI)
     (Level: (Min: 6; Max: 13); Price: 750; Occurence: DefenseTypeItems;
-    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 20; Max: 25); ),
+    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 20; Max: 25); 
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Defense VII)
     (Level: (Min: 7; Max: 15); Price: 1000; Occurence: DefenseTypeItems;
-    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 25; Max: 30); ),
+    MaxDurability: (Min: 0; Max: 0); Defense: (Min: 25; Max: 30); 
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // (Damage I)
     (Level: (Min: 1; Max: 3); Price: 250; Occurence: DamageTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
-    Damage: (MinDamage: (Min: 1; Max: 3); MaxDamage: (Min: 3; Max: 5)); ),
+    Damage: (MinDamage: (Min: 1; Max: 3); MaxDamage: (Min: 3; Max: 5)); 
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Damage II)
     (Level: (Min: 2; Max: 5); Price: 500; Occurence: DamageTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
-    Damage: (MinDamage: (Min: 3; Max: 6); MaxDamage: (Min: 6; Max: 10)); ),
+    Damage: (MinDamage: (Min: 3; Max: 6); MaxDamage: (Min: 6; Max: 10)); 
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Damage III)
     (Level: (Min: 3; Max: 7); Price: 800; Occurence: DamageTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
-    Damage: (MinDamage: (Min: 6; Max: 9); MaxDamage: (Min: 9; Max: 15)); ),
+    Damage: (MinDamage: (Min: 6; Max: 9); MaxDamage: (Min: 9; Max: 15)); 
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Damage IV)
     (Level: (Min: 4; Max: 9); Price: 1000; Occurence: DamageTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
-    Damage: (MinDamage: (Min: 9; Max: 12); MaxDamage: (Min: 12; Max: 20)); ),
+    Damage: (MinDamage: (Min: 9; Max: 12); MaxDamage: (Min: 12; Max: 20)); 
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Damage V)
     (Level: (Min: 5; Max: 11); Price: 1500; Occurence: DamageTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
-    Damage: (MinDamage: (Min: 12; Max: 15); MaxDamage: (Min: 15; Max: 25)); ),
+    Damage: (MinDamage: (Min: 12; Max: 15); MaxDamage: (Min: 15; Max: 25)); 
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Damage VI)
     (Level: (Min: 6; Max: 13); Price: 2000; Occurence: DamageTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
-    Damage: (MinDamage: (Min: 15; Max: 18); MaxDamage: (Min: 18; Max: 30)); ),
+    Damage: (MinDamage: (Min: 15; Max: 18); MaxDamage: (Min: 18; Max: 30)); 
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Damage VII)
     (Level: (Min: 7; Max: 15); Price: 2500; Occurence: DamageTypeItems;
     MaxDurability: (Min: 0; Max: 0); Defense: (Min: 0; Max: 0);
-    Damage: (MinDamage: (Min: 18; Max: 20); MaxDamage: (Min: 21; Max: 35)); ),
+    Damage: (MinDamage: (Min: 18; Max: 20); MaxDamage: (Min: 21; Max: 35)); 
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of Craftmanship (Durability I)
     (Level: (Min: 1; Max: 3); Price: 100;
     Occurence: (SmithTypeItems - JewelryTypeItems) + QuiverTypeItems;
     MaxDurability: (Min: 10;
-    Max: 20); ),
+    Max: 20); 
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Durability (Durability II)
     (Level: (Min: 2; Max: 5); Price: 200;
     Occurence: (SmithTypeItems - JewelryTypeItems) + QuiverTypeItems;
     MaxDurability: (Min: 20;
-    Max: 30); ),
+    Max: 30); 
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Sturdiness (Durability III)
     (Level: (Min: 3; Max: 7); Price: 300;
     Occurence: (SmithTypeItems - JewelryTypeItems) + QuiverTypeItems;
     MaxDurability: (Min: 30;
-    Max: 40); ),
+    Max: 40); 
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Structure (Durability IV)
     (Level: (Min: 4; Max: 9); Price: 400;
     Occurence: (SmithTypeItems - JewelryTypeItems) + QuiverTypeItems;
     MaxDurability: (Min: 40;
-    Max: 50); ),
+    Max: 50); 
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Endurance (Durability V)
     (Level: (Min: 5; Max: 11); Price: 500;
     Occurence: (SmithTypeItems - JewelryTypeItems) + QuiverTypeItems;
     MaxDurability: (Min: 50;
-    Max: 60); ),
+    Max: 60); 
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Ages (Durability VI)
     (Level: (Min: 6; Max: 13); Price: 750;
     Occurence: (SmithTypeItems - JewelryTypeItems) + QuiverTypeItems;
     MaxDurability: (Min: 60;
-    Max: 70); ),
+    Max: 70); 
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Permanance (Durability VII)
     (Level: (Min: 7; Max: 15); Price: 1000;
     Occurence: (SmithTypeItems - JewelryTypeItems) + QuiverTypeItems;
     MaxDurability: (Min: 70;
-    Max: 80); ),
+    Max: 80); 
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of the Brute (Strength I)
     (Level: (Min: 1; Max: 3); Price: 200; Occurence: SmithTypeItems;
-    Strength: (Min: 1; Max: 2); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 1; Max: 2); 
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Lion (Strength II)
     (Level: (Min: 2; Max: 5); Price: 400; Occurence: SmithTypeItems;
-    Strength: (Min: 3; Max: 5); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 3; Max: 5); 
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Bear (Strength III)
     (Level: (Min: 3; Max: 7); Price: 600; Occurence: SmithTypeItems;
-    Strength: (Min: 6; Max: 9); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 6; Max: 9); 
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Leviathan (Strength IV)
     (Level: (Min: 4; Max: 9); Price: 800; Occurence: SmithTypeItems;
-    Strength: (Min: 10; Max: 14); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 10; Max: 14); 
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Goliath (Strength V)
     (Level: (Min: 5; Max: 11); Price: 1000; Occurence: SmithTypeItems;
-    Strength: (Min: 15; Max: 20); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 15; Max: 20); 
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Titan (Strength VI)
     (Level: (Min: 6; Max: 13); Price: 1500; Occurence: SmithTypeItems;
-    Strength: (Min: 21; Max: 25); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 21; Max: 25); 
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Gods (Strength VII)
     (Level: (Min: 7; Max: 15); Price: 2000; Occurence: SmithTypeItems;
-    Strength: (Min: 26; Max: 30); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 26; Max: 30); 
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of the Mongoose (Dexterity I)
     (Level: (Min: 1; Max: 3); Price: 200;
-    Occurence: SmithTypeItems + QuiverTypeItems; Dexterity: (Min: 1; Max: 2); ),
+    Occurence: SmithTypeItems + QuiverTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 1; Max: 2); 
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Fox (Dexterity II)
     (Level: (Min: 2; Max: 5); Price: 400;
-    Occurence: SmithTypeItems + QuiverTypeItems; Dexterity: (Min: 3; Max: 5); ),
+    Occurence: SmithTypeItems + QuiverTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 3; Max: 5); 
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Lynx (Dexterity III)
     (Level: (Min: 3; Max: 7); Price: 600;
-    Occurence: SmithTypeItems + QuiverTypeItems; Dexterity: (Min: 6; Max: 9); ),
+    Occurence: SmithTypeItems + QuiverTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 6; Max: 9); 
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Falcon (Dexterity IV)
     (Level: (Min: 4; Max: 9); Price: 800;
-    Occurence: SmithTypeItems + QuiverTypeItems; Dexterity: (Min: 10;
-    Max: 14); ),
+    Occurence: SmithTypeItems + QuiverTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 10;
+    Max: 14); 
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Panther (Dexterity V)
     (Level: (Min: 5; Max: 11); Price: 1000;
-    Occurence: SmithTypeItems + QuiverTypeItems; Dexterity: (Min: 15;
-    Max: 20); ),
+    Occurence: SmithTypeItems + QuiverTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 15;
+    Max: 20); 
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Leopard (Dexterity VI)
     (Level: (Min: 6; Max: 13); Price: 1500;
-    Occurence: SmithTypeItems + QuiverTypeItems; Dexterity: (Min: 21;
-    Max: 25); ),
+    Occurence: SmithTypeItems + QuiverTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 21;
+    Max: 25); 
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Jaguar (Dexterity VII)
     (Level: (Min: 7; Max: 15); Price: 2000;
-    Occurence: SmithTypeItems + QuiverTypeItems; Dexterity: (Min: 26;
-    Max: 30); ),
+    Occurence: SmithTypeItems + QuiverTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 26;
+    Max: 30); 
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // (Willpower I)
     (Level: (Min: 1; Max: 3); Price: 200; Occurence: SmithTypeItems;
-    Willpower: (Min: 1; Max: 2); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 1; Max: 2); 
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Willpower II)
     (Level: (Min: 2; Max: 5); Price: 400; Occurence: SmithTypeItems;
-    Willpower: (Min: 3; Max: 5); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 3; Max: 5); 
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Willpower III)
     (Level: (Min: 3; Max: 7); Price: 600; Occurence: SmithTypeItems;
-    Willpower: (Min: 6; Max: 9); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 6; Max: 9); 
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Willpower IV)
     (Level: (Min: 4; Max: 9); Price: 800; Occurence: SmithTypeItems;
-    Willpower: (Min: 10; Max: 14); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 10; Max: 14); 
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Willpower V)
     (Level: (Min: 5; Max: 11); Price: 1000; Occurence: SmithTypeItems;
-    Willpower: (Min: 15; Max: 20); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 15; Max: 20); 
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Willpower VI)
     (Level: (Min: 6; Max: 13); Price: 1500; Occurence: SmithTypeItems;
-    Willpower: (Min: 21; Max: 25); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 21; Max: 25); 
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Willpower VII)
     (Level: (Min: 7; Max: 15); Price: 2000; Occurence: SmithTypeItems;
-    Willpower: (Min: 26; Max: 30); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 26; Max: 30); 
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // (Perception I)
     (Level: (Min: 1; Max: 3); Price: 200; Occurence: SmithTypeItems;
-    Perception: (Min: 1; Max: 2); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 1; Max: 2); 
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Perception II)
     (Level: (Min: 2; Max: 5); Price: 400; Occurence: SmithTypeItems;
-    Perception: (Min: 3; Max: 5); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 3; Max: 5); 
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Perception III)
     (Level: (Min: 3; Max: 7); Price: 600; Occurence: SmithTypeItems;
-    Perception: (Min: 6; Max: 9); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 6; Max: 9); 
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Perception IV)
     (Level: (Min: 4; Max: 9); Price: 800; Occurence: SmithTypeItems;
-    Perception: (Min: 10; Max: 14); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 10; Max: 14); 
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Perception V)
     (Level: (Min: 5; Max: 11); Price: 1000; Occurence: SmithTypeItems;
-    Perception: (Min: 15; Max: 20); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 15; Max: 20); 
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Perception VI)
     (Level: (Min: 6; Max: 13); Price: 1500; Occurence: SmithTypeItems;
-    Perception: (Min: 21; Max: 25); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 21; Max: 25); 
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // (Perception VII)
     (Level: (Min: 7; Max: 15); Price: 2000; Occurence: SmithTypeItems;
-    Perception: (Min: 26; Max: 30); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 26; Max: 30); 
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of the Sky (Additional All Attributes I)
-    (Level: (Min: 1; Max: 3); Price: 400; Occurence: JewelryTypeItems; ),
+    (Level: (Min: 1; Max: 3); Price: 400; Occurence: JewelryTypeItems; 
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Meteor (Additional All Attributes II)
-    (Level: (Min: 2; Max: 5); Price: 800; Occurence: JewelryTypeItems; ),
+    (Level: (Min: 2; Max: 5); Price: 800; Occurence: JewelryTypeItems; 
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Comet (Additional All Attributes III)
-    (Level: (Min: 3; Max: 7); Price: 1200; Occurence: JewelryTypeItems; ),
+    (Level: (Min: 3; Max: 7); Price: 1200; Occurence: JewelryTypeItems; 
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Heavens (Additional All Attributes IV)
-    (Level: (Min: 4; Max: 9); Price: 1600; Occurence: JewelryTypeItems; ),
+    (Level: (Min: 4; Max: 9); Price: 1600; Occurence: JewelryTypeItems; 
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Galaxy (Additional All Attributes V)
-    (Level: (Min: 5; Max: 11); Price: 2000; Occurence: JewelryTypeItems; ),
+    (Level: (Min: 5; Max: 11); Price: 2000; Occurence: JewelryTypeItems; 
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Universe (Additional All Attributes VI)
-    (Level: (Min: 6; Max: 13); Price: 2500; Occurence: JewelryTypeItems; ),
+    (Level: (Min: 6; Max: 13); Price: 2500; Occurence: JewelryTypeItems; 
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Infinite (Additional All Attributes VII)
-    (Level: (Min: 7; Max: 15); Price: 3000; Occurence: JewelryTypeItems; ),
+    (Level: (Min: 7; Max: 15); Price: 3000; Occurence: JewelryTypeItems; 
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of the Eternal Wanderer (Staves and Wands I)
     (Level: (Min: 1; Max: 3); Price: 600; Occurence: MagicWeaponTypeItems;
-    Mana: (Min: 5; Max: 10); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 5; Max: 10); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Sorcery (Staves and Wands II)
     (Level: (Min: 2; Max: 5); Price: 900; Occurence: MagicWeaponTypeItems;
-    Mana: (Min: 15; Max: 20); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 15; Max: 20); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Meditation (Staves and Wands III)
     (Level: (Min: 3; Max: 7); Price: 1200; Occurence: MagicWeaponTypeItems;
-    Mana: (Min: 25; Max: 30); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 25; Max: 30); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Power (Staves and Wands IV)
     (Level: (Min: 4; Max: 9); Price: 1500; Occurence: MagicWeaponTypeItems;
-    Mana: (Min: 35; Max: 40); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 35; Max: 40); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Balance (Staves and Wands V)
     (Level: (Min: 5; Max: 11); Price: 1800; Occurence: MagicWeaponTypeItems;
-    Mana: (Min: 45; Max: 50); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 45; Max: 50); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Dominance (Staves and Wands VI)
     (Level: (Min: 6; Max: 13); Price: 2100; Occurence: MagicWeaponTypeItems;
-    Mana: (Min: 55; Max: 60); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 55; Max: 60); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Death (Staves and Wands VII)
     (Level: (Min: 7; Max: 15); Price: 2400; Occurence: MagicWeaponTypeItems;
-    Mana: (Min: 65; Max: 70); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 65; Max: 70); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of the Lizard (Replenish Life I)
     (Level: (Min: 1; Max: 3); Price: 100;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Life: (Min: 1; Max: 3); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 1; Max: 3); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Starfish (Replenish Life II)
     (Level: (Min: 4; Max: 8); Price: 150;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Life: (Min: 4; Max: 6); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 4; Max: 6); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Phoenix (Replenish Life III)
     (Level: (Min: 9; Max: 15); Price: 200;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Life: (Min: 7; Max: 10); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 7; Max: 10); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of Regeneration (Regeneration Mana I)
     (Level: (Min: 1; Max: 3); Price: 100;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Mana: (Min: 1; Max: 4); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 1; Max: 4); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Newt (Regeneration Mana II)
     (Level: (Min: 4; Max: 8); Price: 150;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Mana: (Min: 5; Max: 9); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 5; Max: 9); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Flatworm (Regeneration Mana III)
     (Level: (Min: 9; Max: 15); Price: 200;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Mana: (Min: 10; Max: 15); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 10; Max: 15); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of Success (Life After Each Kill I),
     (Level: (Min: 1; Max: 3); Price: 100;
-    Occurence: JewelryTypeItems + SmithTypeItems; Life: (Min: 1; Max: 2); ),
+    Occurence: JewelryTypeItems + SmithTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 1; Max: 2); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Victory (Life After Each Kill II),
     (Level: (Min: 4; Max: 8); Price: 150;
-    Occurence: JewelryTypeItems + SmithTypeItems; Life: (Min: 3; Max: 4); ),
+    Occurence: JewelryTypeItems + SmithTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 3; Max: 4); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Triumph (Life After Each Kill III),
     (Level: (Min: 9; Max: 15); Price: 200;
-    Occurence: JewelryTypeItems + SmithTypeItems; Life: (Min: 5; Max: 6); ),
+    Occurence: JewelryTypeItems + SmithTypeItems; MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 5; Max: 6); 
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of Absorption (Mana After Each Kill I),
     (Level: (Min: 1; Max: 3); Price: 100;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Mana: (Min: 1; Max: 3); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 1; Max: 3); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Osmosis (Mana After Each Kill II),
     (Level: (Min: 4; Max: 8); Price: 150;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Mana: (Min: 4; Max: 6); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 4; Max: 6); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Consumption (Mana After Each Kill III),
     (Level: (Min: 9; Max: 15); Price: 200;
     Occurence: JewelryTypeItems + MagicWeaponTypeItems;
-    Mana: (Min: 7; Max: 9); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 7; Max: 9); 
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 0; Max: 0);
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of (Extra Gold from Monsters I),
     (Level: (Min: 1; Max: 3); Price: 150; Occurence: JewelryTypeItems;
-    Value: (Min: 1; Max: 10); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 10); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of (Extra Gold from Monsters II),
     (Level: (Min: 4; Max: 8); Price: 200; Occurence: JewelryTypeItems;
-    Value: (Min: 11; Max: 25); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 11; Max: 25); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of (Extra Gold from Monsters III),
     (Level: (Min: 9; Max: 15); Price: 250; Occurence: JewelryTypeItems;
-    Value: (Min: 26; Max: 50); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 26; Max: 50); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of the Fletcher (Quiver Capacity I),
     (Level: (Min: 1; Max: 3); Price: 100; Occurence: QuiverTypeItems;
-    Value: (Min: 1; Max: 50); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 1; Max: 50); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of Plenty (Quiver Capacity II),
     (Level: (Min: 4; Max: 8); Price: 200; Occurence: QuiverTypeItems;
-    Value: (Min: 51; Max: 100); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 51; Max: 100); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Marksman (Quiver Capacity III),
     (Level: (Min: 9; Max: 15); Price: 300; Occurence: QuiverTypeItems;
-    Value: (Min: 101; Max: 150); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 101; Max: 150); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
 
     // of the Channeler (Wand Capacity I),
     (Level: (Min: 1; Max: 3); Price: 200; Occurence: [itWand];
-    Value: (Min: 20; Max: 30); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 20; Max: 30); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Conduit (Wand Capacity II),
     (Level: (Min: 4; Max: 8); Price: 400; Occurence: [itWand];
-    Value: (Min: 50; Max: 60); ),
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 50; Max: 60); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    ),
     // of the Reservoir (Wand Capacity III),
     (Level: (Min: 9; Max: 15); Price: 600; Occurence: [itWand];
-    Value: (Min: 80; Max: 90); )
+    MaxDurability: (Min: 0; Max: 0);
+    Defense: (Min: 0; Max: 0);
+    Damage: (MinDamage: (Min: 0; Max: 0); MaxDamage: (Min: 0; Max: 0));
+    Life: (Min: 0; Max: 0);
+    Mana: (Min: 0; Max: 0);
+    Strength: (Min: 0; Max: 0);
+    Dexterity: (Min: 0; Max: 0);
+    Willpower: (Min: 0; Max: 0);
+    Perception: (Min: 0; Max: 0);
+    Value: (Min: 80; Max: 90); 
+    PrmValue: 0;
+    Rare: False;
+    Effects: [];
+    )
 
     );
 

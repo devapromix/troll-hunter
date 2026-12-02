@@ -102,15 +102,21 @@ const
     // Big Rat
     (Symbol: 'r'; Boss: False; Maps: [deDark_Wood]; MaxLife: 5; Level: 1; PV: 0;
     DV: 4; MaxCount: 9; Damage: (Min: 1; Max: 2; ); Color: $FF249988;
-    NPCShops: []; NPCActions: []; StatusEffects: [seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Spiny Frog
     (Symbol: 'f'; Boss: False; Maps: [deDark_Wood]; MaxLife: 7; Level: 1; PV: 0;
     DV: 5; MaxCount: 7; Damage: (Min: 1; Max: 3; ); Color: $FF33FF66;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Giant Gecko
     (Symbol: 'g'; Boss: False; Maps: [deDark_Wood]; MaxLife: 8; Level: 1; PV: 2;
     DV: 6; MaxCount: 5; Damage: (Min: 2; Max: 3; ); Color: $FF993377;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seStunned, seBlinded]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seStunned, seBlinded]; 
+    Trophy: itmNone;
+    ),
     // Jackal
     (Symbol: 'j'; Boss: False; Maps: [deDark_Wood]; MaxLife: 9; Level: 1; PV: 4;
     DV: 7; MaxCount: 4; Damage: (Min: 2; Max: 3; ); Color: $FF9955FF;
@@ -118,15 +124,21 @@ const
     // Black Bear
     (Symbol: 'b'; Boss: False; Maps: [deDark_Wood]; MaxLife: 10; Level: 2;
     PV: 5; DV: 8; MaxCount: 1; Damage: (Min: 4; Max: 5; ); Color: $FF444444;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid, seArmor_Reduction]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid, seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
     // Grizzly Bear
     (Symbol: 'b'; Boss: False; Maps: [deDark_Wood]; MaxLife: 14; Level: 2;
     PV: 5; DV: 9; MaxCount: 1; Damage: (Min: 2; Max: 5; ); Color: $FFAAAAAA;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid, seArmor_Reduction]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid, seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
     // Anaconda
     (Symbol: 's'; Boss: False; Maps: [deDark_Wood]; MaxLife: 18; Level: 2;
     PV: 3; DV: 9; MaxCount: 1; Damage: (Min: 1; Max: 3; ); Color: $FF339955;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seDrunk]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Wolf
     (Symbol: 'w'; Boss: False; Maps: [deDark_Wood]; MaxLife: 22; Level: 3;
     PV: 4; DV: 10; MaxCount: 4; Damage: (Min: 2; Max: 4; ); Color: $FF666666;
@@ -141,71 +153,103 @@ const
     // Kobold
     (Symbol: 'k'; Boss: False; Maps: [deGray_Cave]; MaxLife: 25; Level: 3;
     PV: 5; DV: 12; MaxCount: 7; Damage: (Min: 1; Max: 4; ); Color: $FF777700;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Big Kobold
     (Symbol: 'k'; Boss: False; Maps: [deGray_Cave]; MaxLife: 25; Level: 3;
     PV: 6; DV: 12; MaxCount: 5; Damage: (Min: 2; Max: 4; ); Color: $FF777700;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Red Kobold
     (Symbol: 'k'; Boss: False; Maps: [deGray_Cave]; MaxLife: 30; Level: 3;
     PV: 7; DV: 13; MaxCount: 5; Damage: (Min: 3; Max: 4; ); Color: $FF777700;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBloodlust, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBloodlust, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Gnoll
     (Symbol: 'g'; Boss: False; Maps: [deGray_Cave]; MaxLife: 32; Level: 4;
     PV: 4; DV: 14; MaxCount: 3; Damage: (Min: 2; Max: 4; ); Color: $FF777700;
-    NPCShops: []; NPCActions: []; StatusEffects: [seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seCursed]; 
+    Trophy: itmNone;
+    ),
     // Basilisk
     (Symbol: 'b'; Boss: False; Maps: [deGray_Cave]; MaxLife: 35; Level: 4;
     PV: 5; DV: 15; MaxCount: 1; Damage: (Min: 2; Max: 5; ); Color: $FF777700;
     NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seStunned, seBurning, seAfraid,
-    seDrunk]; ),
+    seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Wisp
     (Symbol: 'w'; Boss: False; Maps: [deGray_Cave]; MaxLife: 38; Level: 4;
     PV: 5; DV: 16; MaxCount: 3; Damage: (Min: 2; Max: 3; ); Color: $FF777700;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBlinded, seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBlinded, seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Worm
     (Symbol: 'w'; Boss: False; Maps: [deGray_Cave]; MaxLife: 40; Level: 5;
     PV: 5; DV: 18; MaxCount: 3; Damage: (Min: 3; Max: 5; ); Color: $FF777700;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBlinded, seDiseased, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBlinded, seDiseased, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Naga
     (Symbol: 'n'; Boss: False; Maps: [deGray_Cave]; MaxLife: 42; Level: 5;
     PV: 7; DV: 18; MaxCount: 1; Damage: (Min: 3; Max: 5; ); Color: $FF7777CC;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seArmor_Reduction]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
     // Fire Vortex
     (Symbol: 'v'; Boss: False; Maps: [deGray_Cave]; MaxLife: 43; Level: 5;
     PV: 9; DV: 20; MaxCount: 1; Damage: (Min: 4; Max: 5; ); Color: $FF299AFF;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; 
+    Trophy: itmNone;
+    ),
 
     // == Deep Cave == //
 
     // Scorpion
     (Symbol: 's'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 45; Level: 5;
     PV: 10; DV: 21; MaxCount: 7; Damage: (Min: 3; Max: 5; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seAfraid, seDrunk]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seAfraid, seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Wasp
     (Symbol: 'w'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 48; Level: 5;
     PV: 5; DV: 21; MaxCount: 5; Damage: (Min: 4; Max: 5; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seDrunk]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Ant
     (Symbol: 'a'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 50; Level: 5;
     PV: 6; DV: 22; MaxCount: 9; Damage: (Min: 2; Max: 6; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Soldier Ant
     (Symbol: 'a'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 55; Level: 6;
     PV: 9; DV: 22; MaxCount: 9; Damage: (Min: 2; Max: 7; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Scarab
     (Symbol: 's'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 60; Level: 6;
     PV: 15; DV: 23; MaxCount: 7; Damage: (Min: 3; Max: 6; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Big Spider
     (Symbol: 's'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 65; Level: 6;
     PV: 12; DV: 25; MaxCount: 4; Damage: (Min: 1; Max: 7; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Fire Crab
     (Symbol: 's'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 70; Level: 7;
     PV: 25; DV: 26; MaxCount: 8; Damage: (Min: 3; Max: 5; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; 
+    Trophy: itmNone;
+    ),
     // Dire Wolf
     (Symbol: 'w'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 70; Level: 7;
     PV: 10; DV: 26; MaxCount: 3; Damage: (Min: 6; Max: 7; ); Color: $FF888888;
@@ -213,34 +257,48 @@ const
     // Pan
     (Symbol: 'p'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 72; Level: 7;
     PV: 10; DV: 28; MaxCount: 1; Damage: (Min: 7; Max: 8; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Faun
     (Symbol: 'f'; Boss: False; Maps: [deDeep_Cave]; MaxLife: 73; Level: 7;
     PV: 10; DV: 30; MaxCount: 1; Damage: (Min: 7; Max: 9; ); Color: $FF992233;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBlinded, seArmor_Reduction]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBlinded, seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
 
     // == Blood Cave == //
 
     // Goblin
     (Symbol: 'g'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 75; Level: 7;
     PV: 25; DV: 31; MaxCount: 9; Damage: (Min: 6; Max: 8; ); Color: $FF00AA00;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Dark Goblin
     (Symbol: 'g'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 75; Level: 7;
     PV: 30; DV: 32; MaxCount: 7; Damage: (Min: 7; Max: 9; ); Color: $FF116610;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Black Goblin
     (Symbol: 'g'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 78; Level: 7;
     PV: 45; DV: 32; MaxCount: 5; Damage: (Min: 8; Max: 10; ); Color: $FF445544;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Hobgoblin
     (Symbol: 'g'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 75; Level: 7;
     PV: 50; DV: 33; MaxCount: 9; Damage: (Min: 7; Max: 10; ); Color: $FF55AA55;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust, seCursed]; 
+    Trophy: itmNone;
+    ),
     // Gargoyle
     (Symbol: 'g'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 80; Level: 7;
     PV: 100; DV: 34; MaxCount: 1; Damage: (Min: 8; Max: 10; ); Color: $FF445544;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBurning, seBlinded, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBurning, seBlinded, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Warg
     (Symbol: 'w'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 82; Level: 8;
     PV: 30; DV: 35; MaxCount: 4; Damage: (Min: 9; Max: 11; ); Color: $FF445544;
@@ -253,74 +311,106 @@ const
     // Draconian
     (Symbol: 'd'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 85; Level: 8;
     PV: 50; DV: 35; MaxCount: 1; Damage: (Min: 10; Max: 14; ); Color: $FF445544;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBurning, seBloodlust, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBurning, seBloodlust, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Orc
     (Symbol: 'o'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 88; Level: 8;
     PV: 60; DV: 35; MaxCount: 5; Damage: (Min: 10; Max: 15; ); Color: $FF445544;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust]; 
+    Trophy: itmNone;
+    ),
     // Orc Brute
     (Symbol: 'o'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 90; Level: 8;
     PV: 70; DV: 38; MaxCount: 5; Damage: (Min: 11; Max: 15; ); Color: $FF445544;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust]; 
+    Trophy: itmNone;
+    ),
     // Orc Warrior
     (Symbol: 'o'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 90; Level: 9;
     PV: 80; DV: 39; MaxCount: 4; Damage: (Min: 11; Max: 15; ); Color: $FF445544;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBloodlust]; 
+    Trophy: itmNone;
+    ),
     // Orc Warlord
     (Symbol: 'o'; Boss: False; Maps: [deBlood_Cave]; MaxLife: 90; Level: 9;
     PV: 30; DV: 40; MaxCount: 3; Damage: (Min: 11; Max: 15; ); Color: $FF445544;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBloodlust, seArmor_Reduction]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBloodlust, seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
 
     // == Drom == //
 
     // Zombie
     (Symbol: 'z'; Boss: False; Maps: [deDrom]; MaxLife: 90; Level: 9; PV: 58;
     DV: 42; MaxCount: 9; Damage: (Min: 15; Max: 16; ); Color: $FF00BB00;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Ogre
     (Symbol: 'o'; Boss: False; Maps: [deDrom]; MaxLife: 92; Level: 9; PV: 55;
     DV: 43; MaxCount: 3; Damage: (Min: 15; Max: 17; ); Color: $FF559977;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBloodlust]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBloodlust]; 
+    Trophy: itmNone;
+    ),
     // Mummy
     (Symbol: 'm'; Boss: False; Maps: [deDrom]; MaxLife: 95; Level: 9; PV: 50;
     DV: 44; MaxCount: 5; Damage: (Min: 15; Max: 17; ); Color: $FF223333;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Ghoul
     (Symbol: 'g'; Boss: False; Maps: [deDrom]; MaxLife: 97; Level: 10; PV: 65;
     DV: 44; MaxCount: 5; Damage: (Min: 12; Max: 16; ); Color: $FF223333;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBlinded, seBloodlust, seDrunk]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBlinded, seBloodlust, seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Vampire
     (Symbol: 'v'; Boss: False; Maps: [deDrom]; MaxLife: 98; Level: 10; PV: 45;
     DV: 45; MaxCount: 3; Damage: (Min: 14; Max: 18; ); Color: $FF773333;
     NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBloodlust, seCursed, seDiseased,
-    seArmor_Reduction]; ),
+    seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
     // Vulture
     (Symbol: 'v'; Boss: False; Maps: [deDrom]; MaxLife: 100; Level: 10; PV: 50;
     DV: 45; MaxCount: 2; Damage: (Min: 15; Max: 19; ); Color: $FFAA3333;
     NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBloodlust, seCursed,
-    seDiseased]; ),
+    seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Cyclops
     (Symbol: 'c'; Boss: False; Maps: [deDrom]; MaxLife: 100; Level: 10; PV: 120;
     DV: 46; MaxCount: 1; Damage: (Min: 19; Max: 23; ); Color: $FF223333;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Skeleton
     (Symbol: 'c'; Boss: False; Maps: [deDrom]; MaxLife: 100; Level: 10; PV: 25;
     DV: 46; MaxCount: 9; Damage: (Min: 10; Max: 14; ); Color: $FF223333;
-    NPCShops: []; NPCActions: []; StatusEffects: [seDiseased]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seDiseased]; 
+    Trophy: itmNone;
+    ),
     // Wraith
     (Symbol: 'w'; Boss: False; Maps: [deDrom]; MaxLife: 100; Level: 10; PV: 19;
     DV: 47; MaxCount: 9; Damage: (Min: 12; Max: 15; ); Color: $FF22FFFF;
     NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded, seCursed, seDiseased,
-    seAfraid]; ),
+    seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Lich
     (Symbol: 'l'; Boss: False; Maps: [deDrom]; MaxLife: 100; Level: 10; PV: 20;
     DV: 48; MaxCount: 1; Damage: (Min: 22; Max: 25; ); Color: $FF223333;
     NPCShops: []; NPCActions: []; StatusEffects: [seBlinded, seCursed, seAfraid, seDrunk,
-    seArmor_Reduction]; ),
+    seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
     // Phantom
     (Symbol: 'p'; Boss: False; Maps: [deDrom]; MaxLife: 100; Level: 10; PV: 10;
     DV: 49; MaxCount: 1; Damage: (Min: 23; Max: 30; ); Color: $FF223333;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; 
+    Trophy: itmNone;
+    ),
     // Troll Brute
     (Symbol: 't'; Boss: False; Maps: [deDrom]; MaxLife: 100; Level: 10; PV: 85;
     DV: 50; MaxCount: 1; Damage: (Min: 25; Max: 30; ); Color: $FF223333;
@@ -336,51 +426,73 @@ const
     (Symbol: 'n'; Boss: True; Maps: [deDark_Wood]; MaxLife: 50; Level: 3;
     PV: 45; DV: 30; MaxCount: 1; Damage: (Min: 9; Max: 11; ); Color: $FF66DD99;
     NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seStunned, seBlinded, seDiseased,
-    seAfraid, seDrunk]; ),
+    seAfraid, seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Iguana
     (Symbol: 'i'; Boss: True; Maps: [deDark_Wood]; MaxLife: 55; Level: 3;
     PV: 55; DV: 30; MaxCount: 1; Damage: (Min: 10; Max: 12; ); Color: $FF44FF77;
-    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBlinded, seDiseased, seDrunk]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBlinded, seDiseased, seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Kobold King
     (Symbol: 'k'; Boss: True; Maps: [deGray_Cave]; MaxLife: 60; Level: 5;
     PV: 60; DV: 32; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: $FFAA77CC;
     NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBurning, seBloodlust, seCursed,
-    seArmor_Reduction]; ),
+    seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
     // Swamp Worm
     (Symbol: 'w'; Boss: True; Maps: [deGray_Cave]; MaxLife: 63; Level: 5;
     PV: 80; DV: 35; MaxCount: 1; Damage: (Min: 12; Max: 18; ); Color: $FF6699BB;
     NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBlinded, seDiseased, seAfraid,
-    seDrunk]; ),
+    seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Giant Slug
     (Symbol: 's'; Boss: True; Maps: [deGray_Cave]; MaxLife: 67; Level: 5;
     PV: 90; DV: 38; MaxCount: 1; Damage: (Min: 14; Max: 20; ); Color: $FFCCAADD;
     NPCShops: []; NPCActions: []; StatusEffects: [sePoisoned, seBlinded, seDiseased, seAfraid,
-    seDrunk]; ),
+    seDrunk]; 
+    Trophy: itmNone;
+    ),
     // Centaur
     (Symbol: 'c'; Boss: True; Maps: [deDeep_Cave]; MaxLife: 70; Level: 7;
     PV: 55; DV: 40; MaxCount: 1; Damage: (Min: 18; Max: 23; ); Color: $FF77CCAA;
-    NPCShops: []; NPCActions: []; StatusEffects: [seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Satyr
     (Symbol: 's'; Boss: True; Maps: [deDeep_Cave]; MaxLife: 75; Level: 7;
     PV: 45; DV: 45; MaxCount: 1; Damage: (Min: 20; Max: 25; ); Color: $FF3388AA;
-    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seBurning, seBlinded]; 
+    Trophy: itmNone;
+    ),
     // Titan
     (Symbol: 't'; Boss: True; Maps: [deDeep_Cave]; MaxLife: 95; Level: 8;
     PV: 150; DV: 48; MaxCount: 1; Damage: (Min: 22; Max: 25; ); Color: $FFAABB77;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBurning, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBurning, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Hill Giant
     (Symbol: 'g'; Boss: True; Maps: [deBlood_Cave]; MaxLife: 96; Level: 9;
     PV: 160; DV: 50; MaxCount: 1; Damage: (Min: 23; Max: 25; ); Color: $FF2233FF;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBurning, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBurning, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Stone Giant
     (Symbol: 'g'; Boss: True; Maps: [deBlood_Cave]; MaxLife: 99; Level: 9;
     PV: 180; DV: 54; MaxCount: 1; Damage: (Min: 24; Max: 25; ); Color: $FF22FF33;
-    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid]; ),
+    NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seAfraid]; 
+    Trophy: itmNone;
+    ),
     // Two-Headed Ogre
     (Symbol: 'o'; Boss: True; Maps: [deBlood_Cave]; MaxLife: 100; Level: 10;
     PV: 190; DV: 57; MaxCount: 1; Damage: (Min: 25; Max: 30; ); Color: $FF223333;
     NPCShops: []; NPCActions: []; StatusEffects: [seStunned, seBloodlust, seAfraid,
-    seArmor_Reduction]; ),
+    seArmor_Reduction]; 
+    Trophy: itmNone;
+    ),
     // Troll King
     (Symbol: 't'; Boss: True; Maps: [deDrom]; MaxLife: 200; Level: 15; PV: 200;
     DV: 60; MaxCount: 1; Damage: (Min: 50; Max: 75; ); Color: $FFDD7711;
@@ -392,53 +504,83 @@ const
     // Magic Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clBlue;
-    NPCShops: [shScrolls, shMana, shJewelry]; NPCActions: [naSellRunes]),
+    NPCShops: [shScrolls, shMana, shJewelry]; NPCActions: [naSellRunes];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Armor Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clWhite;
-    NPCShops: [shHelms, shGloves, shBoots]; NPCActions: []),
+    NPCShops: [shHelms, shGloves, shBoots]; NPCActions: [];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Blacksmith
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clRed;
-    NPCShops: [shSmith]; NPCActions: [naRepair, naIdentify]),
+    NPCShops: [shSmith]; NPCActions: [naRepair, naIdentify];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Tavern Owner
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; );
-    Color: clLightYellow; NPCShops: [shFoods, shTavern]; NPCActions: [naSellFood]),
+    Color: clLightYellow; NPCShops: [shFoods, shTavern]; NPCActions: [naSellFood];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Armor, Shields, Weapons and Sell Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; );
     Color: clLightestGreen; NPCShops: [shArmors, shShields, shWeapons];
-    NPCActions: [naSell]),
+    NPCActions: [naSell];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Bows and Quivers Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; );
-    Color: clLightBlue; NPCShops: [shBows, shQuivers]; NPCActions: [naBuyArrows]),
+    Color: clLightBlue; NPCShops: [shBows, shQuivers]; NPCActions: [naBuyArrows];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Healer
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clGreen;
-    NPCShops: [shHealer]; NPCActions: [naHeal, naSellPotions]),
+    NPCShops: [shHealer]; NPCActions: [naHeal, naSellPotions];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Arcane Trader
     (Symbol: '@'; Boss: False; Maps: [deDark_Wood]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clBlue;
-    NPCShops: [shStaves, shWands, shBooks]; NPCActions: [naSellMagic]),
+    NPCShops: [shStaves, shWands, shBooks]; NPCActions: [naSellMagic];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // Weapon Trader (Cellar)
     (Symbol: '@'; Boss: False; Maps: [deGray_Cave]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clLightRed;
-    NPCShops: [shDaggers, shVenoms]; NPCActions: [naSellVenoms]),
+    NPCShops: [shDaggers, shVenoms]; NPCActions: [naSellVenoms];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ),
 
     // General Buyer (Cellar)
     (Symbol: '@'; Boss: False; Maps: [deGray_Cave]; MaxLife: 100; Level: 10;
     PV: 50; DV: 50; MaxCount: 1; Damage: (Min: 10; Max: 15; ); Color: clLightGray;
-    NPCShops: [shGem]; NPCActions: [naSell, naSellGems]));
+    NPCShops: [shGem]; NPCActions: [naSell, naSellGems];
+    StatusEffects: [];
+    Trophy: itmNone;
+    ));
 
 type
   TForce = (fcAlly, fcEnemy, fcNPC);

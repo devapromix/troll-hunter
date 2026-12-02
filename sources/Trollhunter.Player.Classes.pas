@@ -40,7 +40,9 @@ const
      Life: (Min: 10; Max: 15; ); Mana: (Min: 0; Max: 0; ); Ability: abFind_Item;
      Skill: (skBlade, skAthletics, skBodybuilding);
      EquipItem: (itmCap, itmQuilted_Armor, itmNone, itmNone, itmRusty_Sword, itmBuckler,
-     itmNone, itmNone, itmNone, itmNone, itmNone); ),
+     itmNone, itmNone, itmNone, itmNone, itmNone); 
+    ClassItem: [];
+    ),
 
     // Mage
     (Description: 'A powerful mage who wields ancient magic. Weak in close combat but deadly with spells at range.';
@@ -59,7 +61,9 @@ const
      Life: (Min: 5; Max: 10; ); Mana: (Min: 1; Max: 5; ); Ability: abCripling_Blow;
      Skill: (skBow, skDodge, skAwareness);
      EquipItem: (itmCap, itmQuilted_Armor, itmNone, itmNone, itmSmall_Dagger, itmNone,
-     itmShort_Bow, itmLight_Quiver, itmNone, itmNone, itmNone); ),
+     itmShort_Bow, itmLight_Quiver, itmNone, itmNone, itmNone); 
+    ClassItem: [];
+    ),
 
     // Thief
     (Description: 'A nimble rogue and shadow master. Deadly in stealth, ambushes and quick strikes.';
