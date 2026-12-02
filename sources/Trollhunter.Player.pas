@@ -2485,12 +2485,10 @@ begin
       [Attributes.Attrib[atLev].Value]), clAlarm));
     if (Attributes.Attrib[atLev].Value mod 2 = 1) then
     begin
-      Talents.IsPoint := True;
+      Talents.GrantPoint;
       MsgLog.Add(Terminal.Colorize('You gained 1 talent point.', clAlarm));
       Statictics.Inc(stScore);
-    end
-    else
-      Talents.IsPoint := False;
+    end;
     Statictics.Inc(stTurn, Attributes.Attrib[atLev].Value *
       Attributes.Attrib[atLev].Value);
   end;

@@ -56,12 +56,12 @@ var
   end;
 
 begin
-  if Player.Talents.IsPoint then
-    UI.Title('Choose a talent')
+  if (Player.Talents.Points > 0) then
+    UI.Title(Format('Choose a talent (%d points)', [Player.Talents.Points]))
   else
-    UI.Title('Talents');
+    UI.Title('Talents (0 points)');
 
-  IsMenu := (not Mode.Game) and Player.Talents.IsPoint;
+  IsMenu := (not Mode.Game) and (Player.Talents.Points > 0);
 
   V := 0;
   Y := 2;
@@ -74,12 +74,12 @@ begin
   for T := Succ(Low(TTalentEnum)) to High(TTalentEnum) do
     if Player.Talents.IsAvailable(T) then
       Add(Player.Talents.GetLevelName(T, Player.Talents.NextLevel(T)),
-        Player.Talents.GetDescription(T), Player.Talents.IsPoint);
+        Player.Talents.GetDescription(T), (Player.Talents.Points > 0));
 
   if Mode.Game then
     MsgLog.Render(2, True);
 
-  if Player.Talents.IsPoint then
+  if (Player.Talents.Points > 0) then
   begin
     AddKey('A-Z', 'Select a talent');
     if Mode.Game then
@@ -125,7 +125,7 @@ begin
         Scenes.SetScene(scLearnedTalents);
     TK_A .. TK_Z:
     begin
-      if Player.Talents.IsPoint then
+      if (Player.Talents.Points > 0) then
       begin
         K := Key - TK_A;
         if K >= Self.AvailableCount then
@@ -137,13 +137,13 @@ begin
       end;
     end;
     TK_ENTER, TK_KP_ENTER:
-      if Player.Talents.IsPoint and not Mode.Game then
+      if (Player.Talents.Points > 0) and not Mode.Game then
       begin
         Player.Name := GetRandomPlayerName();
         Scenes.SetScene(scName);
       end;
     TK_BACKSPACE:
-      if Player.Talents.IsPoint and not Mode.Game and Mode.Wizard and
+      if (Player.Talents.Points > 0) and not Mode.Game and Mode.Wizard and
         (Self.AvailableCount > 0) then
         Self.Talent := Math.RandomRange(0, Self.AvailableCount);
   end;

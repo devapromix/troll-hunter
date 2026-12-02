@@ -201,7 +201,7 @@ type
 type
   TTalents = class(TObject)
   private
-    FIsPoint: boolean;
+    FPoints: Int;
     FTalent: array [0 .. TalentMax - 1] of TTalent;
     FTalentName: array [TTalentEnum] of string;
     function IndexOf(const ATalent: TTalentEnum): Integer;
@@ -211,12 +211,13 @@ type
     constructor Create;
     destructor Destroy; override;
     constructor Clear;
-    property IsPoint: boolean read FIsPoint write FIsPoint;
+    property Points: Int read FPoints;
+    procedure GrantPoint;
     property Talent[I: UInt]: TTalent read GetTalent write SetTalent;
     function GetName(I: TTalentEnum): string;
     function GetDescription(I: TTalentEnum): string;
     function GetLevelName(I: TTalentEnum; ALevel: UInt): string;
-    procedure Add(const ATalent: TTalentEnum);
+    function Add(const ATalent: TTalentEnum): Boolean;
     function IsTalent(const ATalent: TTalentEnum): boolean;
     function IsAvailable(const ATalent: TTalentEnum): boolean;
     function GetLevel(const ATalent: TTalentEnum): UInt;
@@ -240,14 +241,18 @@ uses
 
   { TTalents }
 
-procedure TTalents.Add(const ATalent: TTalentEnum);
+function TTalents.Add(const ATalent: TTalentEnum): Boolean;
 var
   LIndex: Integer;
 begin
+  Result := False;
+  if (ATalent = tlNone) or not IsAvailable(ATalent) then
+    Exit;
   LIndex := Self.IndexOf(ATalent);
   if (LIndex >= 0) then
   begin
     FTalent[LIndex].Level := Self.NextLevel(ATalent);
+    Result := True;
     Exit;
   end;
   LIndex := Self.IndexOf(tlNone);
@@ -255,6 +260,7 @@ begin
   begin
     FTalent[LIndex].Level := Self.NextLevel(ATalent);
     FTalent[LIndex].Enum := ATalent;
+    Result := True;
   end;
 end;
 
@@ -283,7 +289,7 @@ constructor TTalents.Clear;
 var
   I: UInt;
 begin
-  IsPoint := True;
+  FPoints := 1;
   for I := 0 to TalentMax - 1 do
   begin
     FTalent[I].Enum := tlNone;
@@ -296,11 +302,18 @@ begin
   inherited;
 end;
 
+procedure TTalents.GrantPoint;
+begin
+  Inc(FPoints);
+end;
+
 procedure TTalents.DoTalent(Key: UInt);
 var
   K, L: UInt;
   T: TTalentEnum;
 begin
+  if FPoints <= 0 then
+    Exit;
   K := 0;
   for T := Low(TTalentEnum) to High(TTalentEnum) do
     if (T <> tlNone) and Self.IsAvailable(T) then
@@ -308,9 +321,10 @@ begin
       if (Key = K) then
       begin
         L := Self.NextLevel(T);
-        Self.Add(T);
-        IsPoint := False;
+        if not Self.Add(T) then
+          Exit;
         Player.DoEffects(TalentBase[T].Effects, 0, L);
+        Dec(FPoints);
         Break;
       end;
       Inc(K);
