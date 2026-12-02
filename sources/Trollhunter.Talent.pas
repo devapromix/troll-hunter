@@ -187,9 +187,9 @@ const
     Classes: [clThief]; Races: AllRaces;
     Description: 'Poisons applied to your daggers last longer and become more effective'),
 
-    // Arcane Studies: ranks unlock spell tiers III, IV and V.
+    // Arcane Studies
     (Level: 5; MaxLevel: 3; Effects: []; Classes: [clMage]; Races: AllRaces;
-    Description: 'Unlocks spell tiers III/IV/V at talent ranks I/II/III')
+    Description: 'Deeper study of the arcane arts lets you master more powerful spells')
     );
 
 type
