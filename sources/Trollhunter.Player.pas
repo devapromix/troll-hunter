@@ -2665,22 +2665,32 @@ var
 const
   F = '%s +%d.';
 
-  procedure PrmSkill(ASkill: TSkillEnum);
+  procedure RecalcPermanentBonus(AOldMaxLife, AOldMaxMana: Int);
   begin
-    Skills.Modify(ASkill, StartSkill * Multiplier);
     Calc();
-    Fill();
+    // Preserve missing health and mana instead of refilling both resources.
+    Attributes.Modify(atLife, Math.Max(0,
+      Int(Attributes.Attrib[atMaxLife].Value) - AOldMaxLife));
+    Attributes.Modify(atMana, Math.Max(0,
+      Int(Attributes.Attrib[atMaxMana].Value) - AOldMaxMana));
   end;
 
   procedure PrmTalentSkill(ASkill: TSkillEnum);
+  var
+    LOldMaxLife, LOldMaxMana: Int;
   begin
+    LOldMaxLife := Attributes.Attrib[atMaxLife].Value;
+    LOldMaxMana := Attributes.Attrib[atMaxMana].Value;
     Skills.Modify(ASkill, TalentSkill * Multiplier);
-    Calc();
-    Fill();
+    RecalcPermanentBonus(LOldMaxLife, LOldMaxMana);
   end;
 
   procedure PrmValue(AEffect: TEffect; Value: UInt);
+  var
+    LOldMaxLife, LOldMaxMana: Int;
   begin
+    LOldMaxLife := Attributes.Attrib[atMaxLife].Value;
+    LOldMaxMana := Attributes.Attrib[atMaxMana].Value;
     case AEffect of
       efPrmLife:
         Attributes.Modify(atMaxLife, 0, Value);
@@ -2699,8 +2709,7 @@ const
       efPrmPer:
         Attributes.Modify(atPer, 0, Value);
     end;
-    Calc();
-    Fill();
+    RecalcPermanentBonus(LOldMaxLife, LOldMaxMana);
   end;
 
 begin
