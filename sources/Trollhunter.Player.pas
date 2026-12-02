@@ -3017,11 +3017,12 @@ begin
     PrmValue(efPrmPer, IfThen(Value = 0, MinPrm * Multiplier, Value));
     MsgLog.Add(Format('Perception +%d', [Value]));
   end;
-  // Treasure Hunter or Gold Finder
-  if (efPrmTreasureHunter in Effects) or (efPrmGoldFinder in Effects) then
-  begin
+  // Treasure Hunter
+  if (efPrmTreasureHunter in Effects) then
     MsgLog.Add('You increased the amount of gold dropped by monsters');
-  end;
+  // Gold Finder
+  if (efPrmGoldFinder in Effects) then
+    MsgLog.Add('You are more likely to find gold on defeated foes.');
   // Survival
   if (efPrmSurvival in Effects) then
   begin
