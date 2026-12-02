@@ -657,6 +657,11 @@ begin
     FireModeExit;
     Exit;
   end;
+  if not Spellbook.CheckSpellAccess(ASpellEnum) then
+  begin
+    FireModeExit;
+    Exit;
+  end;
   Mob := Mobs.Mob[Index];
   if not Mob.Alive then
     Exit;
@@ -922,6 +927,11 @@ begin
   if not HasSpellbook then
   begin
     MsgLog.Add('You don''t have a spellbook equipped!');
+    FireModeExit;
+    Exit;
+  end;
+  if not Spellbook.CheckSpellAccess(Spellbook.GetLastSelectedSpell) then
+  begin
     FireModeExit;
     Exit;
   end;
@@ -1422,6 +1432,9 @@ begin
   end;
   I := TItemEnum(FItem.ItemID);
   T := ItemBase[I].ItemType;
+  if (T in BookTypeItems) then
+    if not Spellbook.CheckSpellAccess(TSpellEnum(FItem.Value)) then
+      Exit;
   if (T in ScrollTypeItems + RuneTypeItems) and
     StatusEffects.IsStatusEffect(seStunned) then
   begin

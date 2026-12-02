@@ -54,6 +54,7 @@ type
     Name: string;
     School: TSpellSchoolEnum;
     Level: UInt;
+    Tier: UInt;
     ManaCost: UInt;
     Effects: TEffects;
     Description: string;
@@ -75,6 +76,7 @@ const
     (Name: '';
     School: scArcane;
     Level: 0;
+    Tier: 0;
     ManaCost: 0;
     Effects: [];
     Description: '';
@@ -89,6 +91,7 @@ const
     (Name: 'Mana Shield';
     School: scArcane;
     Level: 1;
+    Tier: 1;
     ManaCost: 75;
     Effects: [efManaShield];
     Description: 'Absorbs damage using mana';
@@ -102,6 +105,7 @@ const
     (Name: 'Heal';
     School: scDivine;
     Level: 1;
+    Tier: 1;
     ManaCost: 20;
     Effects: [efLife];
     Description: 'Restores health';
@@ -115,6 +119,7 @@ const
     (Name: 'Regeneration';
     School: scNature;
     Level: 2;
+    Tier: 1;
     ManaCost: 22;
     Effects: [efRegeneration];
     Description: 'Restores 1 health per turn';
@@ -128,6 +133,7 @@ const
     (Name: 'Curse';
     School: scShadow;
     Level: 2;
+    Tier: 1;
     ManaCost: 30;
     Effects: [efWeaken];
     Description: 'Weakens the target';
@@ -141,6 +147,7 @@ const
     (Name: 'Fire Arrow';
     School: scElemental;
     Level: 1;
+    Tier: 1;
     ManaCost: 1;
     Effects: [];
     Description: 'Hurls a flaming arrow at the target';
@@ -155,6 +162,7 @@ const
     (Name: 'Teleport';
     School: scArcane;
     Level: 4;
+    Tier: 2;
     ManaCost: 45;
     Effects: [efTeleportation];
     Description: 'Teleports you to a random nearby location';
@@ -168,6 +176,7 @@ const
     (Name: 'Cure Poison';
     School: scDivine;
     Level: 3;
+    Tier: 2;
     ManaCost: 35;
     Effects: [efCurePoison];
     Description: 'Shortens poisoning by 15 turns';
@@ -181,6 +190,7 @@ const
     (Name: 'Verdant Spear';
     School: scNature;
     Level: 4;
+    Tier: 2;
     ManaCost: 2;
     Effects: [];
     Description: 'Conjures a spear of pure nature energy';
@@ -194,6 +204,7 @@ const
     (Name: 'Drain Life';
     School: scShadow;
     Level: 4;
+    Tier: 2;
     ManaCost: 35;
     Effects: [efDrain];
     Description: 'Drains the life force of the target';
@@ -207,6 +218,7 @@ const
     (Name: 'Ignite';
     School: scElemental;
     Level: 3;
+    Tier: 2;
     ManaCost: 12;
     Effects: [efBurn];
     Description: 'Sets the target ablaze';
@@ -221,6 +233,7 @@ const
     (Name: 'Town Portal';
     School: scArcane;
     Level: 6;
+    Tier: 3;
     ManaCost: 75;
     Effects: [efTownPortal];
     Description: 'Opens a portal back to town';
@@ -234,6 +247,7 @@ const
     (Name: 'Cure Weakness';
     School: scDivine;
     Level: 5;
+    Tier: 3;
     ManaCost: 45;
     Effects: [efCureWeak];
     Description: 'Cures weakness';
@@ -247,6 +261,7 @@ const
     (Name: 'Nature''s Eye';
     School: scNature;
     Level: 6;
+    Tier: 3;
     ManaCost: 35;
     Effects: [efVision];
     Description: 'Temporarily extends normal sight; walls block vision';
@@ -260,6 +275,7 @@ const
     (Name: 'Blind';
     School: scShadow;
     Level: 6;
+    Tier: 3;
     ManaCost: 55;
     Effects: [efBlind];
     Description: 'Blinds the target';
@@ -273,6 +289,7 @@ const
     (Name: 'Lightning';
     School: scElemental;
     Level: 6;
+    Tier: 3;
     ManaCost: 3;
     Effects: [];
     Description: 'Strikes the target with a lightning';
@@ -287,6 +304,7 @@ const
     (Name: 'Identify';
     School: scArcane;
     Level: 8;
+    Tier: 4;
     ManaCost: 80;
     Effects: [efIdentification];
     Description: 'Identifies an unknown item';
@@ -301,6 +319,7 @@ const
     (Name: 'Infusion';
     School: scArcane;
     Level: 10;
+    Tier: 5;
     ManaCost: 100;
     Effects: [efCraftAtr];
     Description: 'Adds 1-3 Str/Dex/Wil/Per to suffix-free gear';

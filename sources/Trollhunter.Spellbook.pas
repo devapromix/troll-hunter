@@ -34,6 +34,7 @@ type
     function CanCompletePendingSpell(ASpell: TSpellEnum): Boolean;
     procedure CompletePendingSpell;
     function HasPendingSpell: Boolean;
+    function CheckSpellAccess(ASpellEnum: TSpellEnum): Boolean;
     procedure AddSpell(ASpellEnum: TSpellEnum);
     function GetSpell(ASpellEnum: TSpellEnum): TSpell;
     procedure SetQuickSpell(ASpellEnum: TSpellEnum);
@@ -56,6 +57,8 @@ uses
   SysUtils,
   Trollhunter.Player,
   Trollhunter.Player.Helpers,
+  Trollhunter.Player.Classes,
+  Trollhunter.Talent,
   Trollhunter.UI.Log,
   Trollhunter.Statistic,
   Trollhunter.Projectile.Types,
@@ -73,6 +76,38 @@ uses
   Trollhunter.Skill;
 
   { TSpellbook }
+
+function TSpellbook.CheckSpellAccess(ASpellEnum: TSpellEnum): Boolean;
+var
+  LSpell: TSpellData;
+  LRequiredRank: UInt;
+begin
+  Result := False;
+  if ASpellEnum = spNone then
+    Exit;
+  LSpell := GetSpellData(ASpellEnum);
+  if LSpell.Tier > 2 then
+  begin
+    if Player.HClass <> clMage then
+    begin
+      MsgLog.Add('Only mages can learn and cast spells above tier II.');
+      Exit;
+    end;
+    LRequiredRank := LSpell.Tier - 2;
+    if Player.Talents.GetLevel(tlArcane_Studies) < LRequiredRank then
+    begin
+      MsgLog.Add(Format('You need Arcane Studies rank %d for this spell.',
+        [LRequiredRank]));
+      Exit;
+    end;
+  end;
+  if not Mode.Wizard and (Player.Attributes.Attrib[atLev].Value < LSpell.Level) then
+  begin
+    MsgLog.Add(Format('You need level %d for this spell.', [LSpell.Level]));
+    Exit;
+  end;
+  Result := True;
+end;
 
 procedure TSpellbook.AddSpell(ASpellEnum: TSpellEnum);
 begin
@@ -163,6 +198,9 @@ begin
       MsgLog.Add('You don''t have a spellbook equipped!');
       Exit;
     end;
+    Result := CheckSpellAccess(FPendingSpell);
+    if not Result then
+      Exit;
     LManaCost := GetSpellData(FPendingSpell).ManaCost;
   end;
   Result := Player.Attributes.Attrib[atMana].Value >= LManaCost;
@@ -207,6 +245,8 @@ var
   LPreviousDuration: array [TStatusEffectEnum] of Int;
 begin
   if Player.IsDead or not FSpell[ASpellEnum].Enable then
+    Exit;
+  if not CheckSpellAccess(ASpellEnum) then
     Exit;
   if Player.StatusEffects.IsStatusEffect(seStunned) then
   begin

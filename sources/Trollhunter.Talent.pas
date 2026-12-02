@@ -22,7 +22,7 @@ type
     tlBodybuilding, tlMeditation, tlEnchant_Item, tlCareful, tlElven_Grace,
     tlIron_Skin, tlHardy, tlCharged, tlShadowcraft, tlAgility, tlAcrobatics,
     tlAlertness, tlEvasion, tlTreasure_Hunter, tlGold_Finder, tlSurvival,
-    tlPoison_Mastery);
+    tlPoison_Mastery, tlArcane_Studies);
 
 type
   TClassSet = set of TClassEnum;
@@ -185,7 +185,11 @@ const
     // Poison Mastery
     (Level: 2; MaxLevel: 5; Effects: [efPrmPoisoning];
     Classes: [clThief]; Races: AllRaces;
-    Description: 'Poisons applied to your daggers last longer and become more effective')
+    Description: 'Poisons applied to your daggers last longer and become more effective'),
+
+    // Arcane Studies: ranks unlock spell tiers III, IV and V.
+    (Level: 5; MaxLevel: 3; Effects: []; Classes: [clMage]; Races: AllRaces;
+    Description: 'Unlocks spell tiers III/IV/V at talent ranks I/II/III')
     );
 
 type
@@ -344,7 +348,10 @@ end;
 function TTalents.RequiredPlayerLevel(const ATalent: TTalentEnum;
   const ALevel: UInt): UInt;
 begin
-  Result := TalentBase[ATalent].Level + (ALevel - 1) * TalentLevelStep;
+  if ATalent = tlArcane_Studies then
+    Result := TalentBase[ATalent].Level + (ALevel - 1) * 2
+  else
+    Result := TalentBase[ATalent].Level + (ALevel - 1) * TalentLevelStep;
 end;
 
 function TTalents.IsAvailable(const ATalent: TTalentEnum): boolean;
