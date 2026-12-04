@@ -47,19 +47,19 @@ type
 
 procedure TSceneTitle.RenderHeroes;
 const
-  L = 12;
-  T = 15;
+  CMenuLeft = 12;
+  CMenuTop = 15;
 var
   J: UInt;
   V: TAJ;
 begin
   Terminal.ForegroundColor(clWhite);
-  Terminal.Print(L + 4, T, 'Which hero shall you play?');
+  Terminal.Print(CMenuLeft + 4, CMenuTop, 'Which hero shall you play?');
 
   for V := 'A' to 'J' do
   begin
     J := Ord(V) - 65;
-    Terminal.Print(L, T + J + 2, UI.KeyToStr(V, J.ToString));
+    Terminal.Print(CMenuLeft, CMenuTop + J + 2, UI.KeyToStr(V, J.ToString));
   end;
 end;
 

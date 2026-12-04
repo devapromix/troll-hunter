@@ -376,7 +376,7 @@ var
   I, X, Y: UInt;
   Z: TMapEnum;
 const
-  Pd = 11;
+  CMapEdgeMargin = 11;
 
   procedure GenCave(D: UInt; C, V: UInt);
   var
@@ -385,8 +385,8 @@ const
     for I := 0 to C do
     begin
       repeat
-        X := Math.RandomRange(Pd, UIntMax - Pd);
-        Y := Math.RandomRange(Pd, UIntMax - Pd);
+        X := Math.RandomRange(CMapEdgeMargin, UIntMax - CMapEdgeMargin);
+        Y := Math.RandomRange(CMapEdgeMargin, UIntMax - CMapEdgeMargin);
       until (GetTileEnum(X, Y, pred(Z)) = teDefaultFloor);
       Self.AddTiles(X, Y, Z, D, V, teDefaultWall, teDefaultFloor);
       SetTileEnum(X, Y, pred(Z), teDnStairs);
@@ -399,8 +399,8 @@ const
     X, Y: UInt;
   begin
     repeat
-      X := Math.RandomRange(Pd, UIntMax - Pd);
-      Y := Math.RandomRange(Pd, UIntMax - Pd);
+      X := Math.RandomRange(CMapEdgeMargin, UIntMax - CMapEdgeMargin);
+      Y := Math.RandomRange(CMapEdgeMargin, UIntMax - CMapEdgeMargin);
     until (GetTileEnum(X, Y, ADeep) = ABaseTileEnum);
     AddSpot(X, Y, Math.RandomRange(49, UIntMax), ADeep, ABaseTileEnum,
       ATileEnum);

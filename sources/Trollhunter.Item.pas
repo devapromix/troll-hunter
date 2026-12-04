@@ -3838,13 +3838,13 @@ procedure TItems.Loot(const AX, AY: UInt; AIsBoss: boolean);
 var
   V, I: UInt;
 const
-  M = 10;
+  CLootRollRange = 10;
 begin
   V := Math.IfThen(AIsBoss, Ord(Map.Current) + 9, Ord(Map.Current) + 2);
   for I := 1 to V do
   begin
     // Gold
-    if (Math.RandomRange(0, M) >= 6) then
+    if (Math.RandomRange(0, CLootRollRange) >= 6) then
       LootGold(AX, AY);
     // Arrows
     if (Math.RandomRange(0, 100) >= 97) then
@@ -3854,11 +3854,11 @@ begin
       Loot(AX, AY, TItemEnum(Math.RandomRange(Ord(ivLesser_Healing_Potion),
       Ord(ivPotion_of_Full_Mana) + 1))); }
     // Scroll
-    if ((Math.RandomRange(0, M) >= 8) or AIsBoss) then
+    if ((Math.RandomRange(0, CLootRollRange) >= 8) or AIsBoss) then
       Loot(AX, AY, TItemEnum(Math.RandomRange(Ord(itmScroll_of_Minor_Healing),
         Ord(itmScroll_of_Town_Portal) + 1)));
     // Item
-    if (Math.RandomRange(0, M) >= 9) then
+    if (Math.RandomRange(0, CLootRollRange) >= 9) then
       Add(Map.Current, AX, AY, -1, AIsBoss);
   end;
 end;
@@ -3929,11 +3929,11 @@ end;
 
 function TItems.GetSlotName(const SlotType: TSlotType): string;
 const
-  SlotName: array [TSlotType] of string = ('', 'Head', 'Torso', 'Hands', 'Feet',
+  CSlotName: array [TSlotType] of string = ('', 'Head', 'Torso', 'Hands', 'Feet',
     'Main Hand', 'Off-Hand', 'Ranged', 'Quiver', 'Neck', 'Finger', 'Spellbook',
     'In Hands');
 begin
-  Result := Terminal.Colorize(Format('{%s}', [SlotName[SlotType]]),
+  Result := Terminal.Colorize(Format('{%s}', [CSlotName[SlotType]]),
     Terminal.GetColorFromIni('Equip'));
 end;
 
@@ -4045,8 +4045,8 @@ var
   RepairCost: UInt;
   LColor: string;
 const
-  T = '------';
-  L = Length(T) + 1;
+  CPricePlaceholder = '------';
+  CPriceColumnWidth = Length(CPricePlaceholder) + 1;
 
   function GetRedPrice(Price: UInt): string;
   begin
@@ -4097,7 +4097,7 @@ begin
     case PriceType of
       ptSell:
       begin
-        S := T;
+        S := CPricePlaceholder;
         if Player.CanSellItem(AItem) then
         begin
           S := GetPrice(Player.GetSellPrice(AItem) * AItem.Amount, True);
@@ -4111,7 +4111,7 @@ begin
       end;
       ptRepair:
       begin
-        S := T;
+        S := CPricePlaceholder;
         if ((AItem.Stack = 1) and (AItem.Amount = 1) and (Items.Index = 0)) then
         begin
           RepairCost := (AItem.MaxDurability - AItem.Durability) * 10;
@@ -4124,9 +4124,9 @@ begin
           S := GetPrice(GetDisplayPrice(AItem.Price), True);
     end;
     if Game.IsRenderTimeoutActive then
-      Terminal.Print(Status.Left - L, AY + I, S)
+      Terminal.Print(Status.Left - CPriceColumnWidth, AY + I, S)
     else
-      Terminal.Print(Screen.Width - L, AY + I, S);
+      Terminal.Print(Screen.Width - CPriceColumnWidth, AY + I, S);
   end
   else
     Result := Result + S;

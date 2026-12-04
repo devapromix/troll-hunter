@@ -17,57 +17,57 @@ uses
 function GetRandomPlayerName(): string;
 const
   // Human
-  HumanPrefix: array[0..20] of string = (
+  CHumanPrefix: array[0..20] of string = (
     'Al', 'Ar', 'Bal', 'Bel', 'Bor', 'Cal', 'Cor', 'Dan', 'Dar', 'Dor', 'El',
     'Gar', 'Hal', 'Jar', 'Kel', 'Lor', 'Mal', 'Nar', 'Tal', 'Val', 'Zar'
   );
-  HumanMaleSuffix: array[0..14] of string = (
+  CHumanMaleSuffix: array[0..14] of string = (
     'ric', 'dor', 'mar', 'nar', 'rin', 'lan', 'gar', 'ian', 'ion',
     'ald', 'orn', 'vik', 'tur', 'mir', 'kan'
   );
-  HumanFemaleSuffix: array[0..14] of string = (
+  CHumanFemaleSuffix: array[0..14] of string = (
     'ia', 'elle', 'ina', 'ira', 'lyn', 'ria', 'ssa', 'tha', 'wen',
     'ara', 'essa', 'ora', 'eth', 'lia', 'mira'
   );
 
   // Elf
-  ElfPrefix: array[0..19] of string = (
+  CElfPrefix: array[0..19] of string = (
     'Ae', 'Ara', 'Cele', 'Elen', 'Far', 'Gal', 'Ili', 'Lae', 'Loth', 'Mae',
     'Nim', 'Quel', 'Sil', 'Thal', 'Ther', 'Ael', 'Eir', 'Leg', 'Mir', 'Syl'
   );
-  ElfMaleSuffix: array[0..14] of string = (
+  CElfMaleSuffix: array[0..14] of string = (
     'ion', 'iel', 'las', 'dil', 'dir', 'rond', 'nor', 'mir', 'thal',
     'dor', 'wen', 'rin', 'orn', 'thar', 'ven'
   );
-  ElfFemaleSuffix: array[0..14] of string = (
+  CElfFemaleSuffix: array[0..14] of string = (
     'iel', 'wen', 'lith', 'riel', 'siel', 'eth', 'ina', 'ara', 'elle',
     'yssa', 'thia', 'essa', 'ora', 'via', 'yana'
   );
 
   // Gnome
-  GnomePrefix: array[0..19] of string = (
+  CGnomePrefix: array[0..19] of string = (
     'Bim', 'Cob', 'Dim', 'Fiz', 'Gim', 'Hob', 'Jix', 'Kip', 'Lim', 'Nix',
     'Pim', 'Quib', 'Rix', 'Spro', 'Tib', 'Wib', 'Zim', 'Bok', 'Fen', 'Pip'
   );
-  GnomeMaleSuffix: array[0..14] of string = (
+  CGnomeMaleSuffix: array[0..14] of string = (
     'ble', 'kin', 'wick', 'bert', 'nol', 'gle', 'rick', 'bin',
     'wig', 'nock', 'nub', 'tock', 'zap', 'fix', 'nix'
   );
-  GnomeFemaleSuffix: array[0..14] of string = (
+  CGnomeFemaleSuffix: array[0..14] of string = (
     'bie', 'nie', 'sie', 'mie', 'vie', 'kie', 'lie', 'pie',
     'tie', 'wie', 'ella', 'ina', 'ette', 'ie', 'y'
   );
 
   // Dwarf
-  DwarfPrefix: array[0..19] of string = (
+  CDwarfPrefix: array[0..19] of string = (
     'Bal', 'Bor', 'Dur', 'Thr', 'Grim', 'Thor', 'Kar', 'Bro', 'Gim', 'Khaz',
     'Nor', 'Ul', 'Vor', 'Bar', 'Dain', 'Grom', 'Krag', 'Mor', 'Rur', 'Thok'
   );
-  DwarfMaleSuffix: array[0..14] of string = (
+  CDwarfMaleSuffix: array[0..14] of string = (
     'in', 'or', 'un', 'ak', 'ok', 'rum', 'dor', 'gar', 'gor',
     'kan', 'kor', 'nar', 'nir', 'rok', 'dur'
   );
-  DwarfFemaleSuffix: array[0..14] of string = (
+  CDwarfFemaleSuffix: array[0..14] of string = (
     'a', 'ina', 'ora', 'una', 'dis', 'hild', 'run', 'thra',
     'bera', 'dora', 'gund', 'ilda', 'kasa', 'mila', 'nara'
   );
@@ -78,45 +78,45 @@ begin
   case Player.HRace of
     rcHuman:
       begin
-        Prefix := HumanPrefix[Random(Length(HumanPrefix))];
+        Prefix := CHumanPrefix[Random(Length(CHumanPrefix))];
         if Player.Gender = gdMale then
-          Suffix := HumanMaleSuffix[Random(Length(HumanMaleSuffix))]
+          Suffix := CHumanMaleSuffix[Random(Length(CHumanMaleSuffix))]
         else
         begin
-          Suffix := HumanFemaleSuffix[Random(Length(HumanFemaleSuffix))];
+          Suffix := CHumanFemaleSuffix[Random(Length(CHumanFemaleSuffix))];
         end;
       end;
 
     rcElf:
       begin
-        Prefix := ElfPrefix[Random(Length(ElfPrefix))];
+        Prefix := CElfPrefix[Random(Length(CElfPrefix))];
         if Player.Gender = gdMale then
-          Suffix := ElfMaleSuffix[Random(Length(ElfMaleSuffix))]
+          Suffix := CElfMaleSuffix[Random(Length(CElfMaleSuffix))]
         else
         begin
-          Suffix := ElfFemaleSuffix[Random(Length(ElfFemaleSuffix))];
+          Suffix := CElfFemaleSuffix[Random(Length(CElfFemaleSuffix))];
         end;
       end;
 
     rcGnome:
       begin
-        Prefix := GnomePrefix[Random(Length(GnomePrefix))];
+        Prefix := CGnomePrefix[Random(Length(CGnomePrefix))];
         if Player.Gender = gdMale then
-          Suffix := GnomeMaleSuffix[Random(Length(GnomeMaleSuffix))]
+          Suffix := CGnomeMaleSuffix[Random(Length(CGnomeMaleSuffix))]
         else
         begin
-          Suffix := GnomeFemaleSuffix[Random(Length(GnomeFemaleSuffix))];
+          Suffix := CGnomeFemaleSuffix[Random(Length(CGnomeFemaleSuffix))];
         end;
       end;
 
     rcDwarf:
       begin
-        Prefix := DwarfPrefix[Random(Length(DwarfPrefix))];
+        Prefix := CDwarfPrefix[Random(Length(CDwarfPrefix))];
         if Player.Gender = gdMale then
-          Suffix := DwarfMaleSuffix[Random(Length(DwarfMaleSuffix))]
+          Suffix := CDwarfMaleSuffix[Random(Length(CDwarfMaleSuffix))]
         else
         begin
-          Suffix := DwarfFemaleSuffix[Random(Length(DwarfFemaleSuffix))];
+          Suffix := CDwarfFemaleSuffix[Random(Length(CDwarfFemaleSuffix))];
         end;
       end;
   else

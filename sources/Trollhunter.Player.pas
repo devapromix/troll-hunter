@@ -360,7 +360,7 @@ end;
 
 procedure TPlayer.MeleeAttack(Index: Int);
 const
-  AccuracyDexDivisor = 2;
+  CAccuracyDexDivisor = 2;
   CStealthDamageBonusDivisor = 4;
 var
   V, Ch: UInt;
@@ -399,7 +399,7 @@ begin
   TargetDV := Mob.Attributes.Attrib[atDV].Value;
   if StatusEffects.IsStatusEffect(seBerserk) then
     TargetDV := TargetDV div 2;
-  AccBonus := Self.Attributes.Attrib[atDV].Value div AccuracyDexDivisor;
+  AccBonus := Self.Attributes.Attrib[atDV].Value div CAccuracyDexDivisor;
   TargetDV := UInt(Math.Max(0, Int(TargetDV) - Int(AccBonus)));
   if (TargetDV < Math.RandomRange(0, 100)) and not
     StatusEffects.IsStatusEffect(seCursed) then
@@ -478,8 +478,8 @@ end;
 
 procedure TPlayer.RangedAttack(Index: Int);
 const
-  RangeAccuracyPenalty = 3;
-  AccuracyDexDivisor = 2;
+  CRangeAccuracyPenalty = 3;
+  CAccuracyDexDivisor = 2;
   CSlowedTurns = 10;
   CStealthDamageBonusDivisor = 4;
   CRangedCritMultiplier = 2;
@@ -550,8 +550,8 @@ begin
   if StatusEffects.IsStatusEffect(seBerserk) then
     TargetDV := TargetDV div 2;
   if (Dist > 1) then
-    Inc(TargetDV, (Dist - 1) * RangeAccuracyPenalty);
-  AccBonus := Self.Attributes.Attrib[atDV].Value div AccuracyDexDivisor;
+    Inc(TargetDV, (Dist - 1) * CRangeAccuracyPenalty);
+  AccBonus := Self.Attributes.Attrib[atDV].Value div CAccuracyDexDivisor;
   TargetDV := UInt(Math.Max(0, Int(TargetDV) - Int(AccBonus)));
   if (TargetDV < Math.RandomRange(0, 100)) and not
     StatusEffects.IsStatusEffect(seCursed) then
@@ -623,8 +623,8 @@ end;
 function TPlayer.MagicAttack(Index: Int; ASpellEnum: TSpellEnum;
   const ASplashTiles: array of TPoint): TSpellAttackResult;
 const
-  RangeAccuracyPenalty = 3;
-  AccuracyWilDivisor = 2;
+  CRangeAccuracyPenalty = 3;
+  CAccuracyWilDivisor = 2;
   CStealthDamageBonusDivisor = 4;
 var
   Mob: TMob;
@@ -692,8 +692,8 @@ begin
   if StatusEffects.IsStatusEffect(seBerserk) then
     TargetDV := TargetDV div 2;
   if (Dist > 1) then
-    Inc(TargetDV, (Dist - 1) * RangeAccuracyPenalty);
-  AccBonus := Self.Attributes.Attrib[atWil].Value div AccuracyWilDivisor;
+    Inc(TargetDV, (Dist - 1) * CRangeAccuracyPenalty);
+  AccBonus := Self.Attributes.Attrib[atWil].Value div CAccuracyWilDivisor;
   TargetDV := UInt(Math.Max(0, Int(TargetDV) - Int(AccBonus)));
   if (TargetDV < Math.RandomRange(0, 100)) and not
     StatusEffects.IsStatusEffect(seCursed) then
@@ -2360,7 +2360,7 @@ end;
 
 procedure TPlayer.RenderInfo;
 const
-  F = '%s %d/%d';
+  CResourceFormat = '%s %d/%d';
 var
   I: TStatusEffectEnum;
   S: string;
@@ -2368,10 +2368,10 @@ begin
   Terminal.ForegroundColor(clDefault);
   // Info
   Terminal.Print(Status.Left - 1, Status.Top + 1, ' ' + UI.Icon(icLife, 'Life') +
-    ' ' + Terminal.Colorize(Format(F, ['Life', Attributes.Attrib[atLife].Value,
+    ' ' + Terminal.Colorize(Format(CResourceFormat, ['Life', Attributes.Attrib[atLife].Value,
     Attributes.Attrib[atMaxLife].Value]), 'Life'));
   Terminal.Print(Status.Left - 1, Status.Top + 2, ' ' + UI.Icon(icMana, 'Mana') +
-    ' ' + Terminal.Colorize(Format(F, ['Mana', Self.Attributes.Attrib[atMana].Value,
+    ' ' + Terminal.Colorize(Format(CResourceFormat, ['Mana', Self.Attributes.Attrib[atMana].Value,
     Self.Attributes.Attrib[atMaxMana].Value]), 'Mana'));
   // Bars
   UI.Bar(Status.Left, 15, Status.Top + 1, Status.Width - 16,
@@ -2676,7 +2676,7 @@ var
   MaxCharges: UInt;
   RndValue: UInt;
 const
-  F = '%s +%d.';
+  CResourceGainFormat = '%s +%d.';
 
   procedure RecalcPermanentBonus(AOldMaxLife, AOldMaxMana: Int);
   begin
@@ -2744,7 +2744,7 @@ begin
       2:
         MsgLog.Add('You feel a wee bit better.');
     end;
-    MsgLog.Add(Format(F, ['Life', Min(Attributes.Attrib[atMaxLife].Value -
+    MsgLog.Add(Format(CResourceGainFormat, ['Life', Min(Attributes.Attrib[atMaxLife].Value -
       Attributes.Attrib[atLife].Value, V)]));
     Attributes.Modify(atLife, V);
   end;
@@ -2753,7 +2753,7 @@ begin
   begin
     V := Skills.Skill[skConcentration].Value + Value;
     MsgLog.Add('You feel magical energies restoring.');
-    MsgLog.Add(Format(F, ['Mana', Min(Self.Attributes.Attrib[atMaxMana].Value -
+    MsgLog.Add(Format(CResourceGainFormat, ['Mana', Min(Self.Attributes.Attrib[atMaxMana].Value -
       Self.Attributes.Attrib[atMana].Value, V)]));
     Self.Attributes.Modify(atMana, V);
     Skills.DoSkill(skConcentration);

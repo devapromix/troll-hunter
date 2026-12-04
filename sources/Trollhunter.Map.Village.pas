@@ -117,8 +117,8 @@ var
   LHousePos: array [0 .. 7] of TPoint;
 const
   CVillageRadius = 22;
-  CutEdge = 8;
-  GateLaneOffset = 7;
+  CCutEdge = 8;
+  CGateLaneOffset = 7;
   CHouse: array [0 .. 7] of TPoint = (
     (X: -15; Y: -15; ),
     (X: 15; Y: -15; ),
@@ -141,7 +141,7 @@ const
     (X: 0; Y: 15; )
     );
   CTwoCutGateSide: array [0 .. 3] of UInt = (7, 6, 4, 5);
-  WingHalfWidth = 11;
+  CWingHalfWidth = 11;
 
   function RotateOffset(DX, DY: Int): TPoint;
   begin
@@ -187,11 +187,11 @@ const
       begin
         TX := DX * SX;
         TY := DY * SY;
-        if (TX > CutEdge) and (TY > CutEdge) then
+        if (TX > CCutEdge) and (TY > CCutEdge) then
           Continue;
         if (Abs(DX) = CVillageRadius) or (Abs(DY) = CVillageRadius) or
-          ((TX = CutEdge) and (TY >= CutEdge)) or
-          ((TY = CutEdge) and (TX >= CutEdge)) then
+          ((TX = CCutEdge) and (TY >= CCutEdge)) or
+          ((TY = CCutEdge) and (TX >= CCutEdge)) then
           Tile := teStoneWall
         else
           Tile := teStoneFloor;
@@ -205,7 +205,7 @@ const
         J := 4
       else
         J := 7;
-      GateX := Int(AX) - GateLaneOffset * SX;
+      GateX := Int(AX) - CGateLaneOffset * SX;
       AddGate(GateX, AY, 0, CVillageRadius * SY);
       GateY := Int(AY) + (CVillageRadius + 1) * SY;
       for DX := -1 to 1 do
@@ -217,7 +217,7 @@ const
         J := 6
       else
         J := 5;
-      GateY := Int(AY) - GateLaneOffset * SY;
+      GateY := Int(AY) - CGateLaneOffset * SY;
       AddGate(AX, GateY, CVillageRadius * SX, 0);
       GateX := Int(AX) + (CVillageRadius + 1) * SX;
       for DY := -1 to 1 do
@@ -239,23 +239,23 @@ const
       begin
         if DY > CVillageRadius then
         begin
-          if Abs(DX - GateLaneOffset) > 1 then
+          if Abs(DX - CGateLaneOffset) > 1 then
             Continue;
           Tile := teDefaultFloor;
         end
-        else if DY < -CutEdge then
+        else if DY < -CCutEdge then
         begin
-          if Abs(DX) > WingHalfWidth then
+          if Abs(DX) > CWingHalfWidth then
             Continue;
-          if (Abs(DX) = WingHalfWidth) or (DY = -CVillageRadius) then
+          if (Abs(DX) = CWingHalfWidth) or (DY = -CVillageRadius) then
             Tile := teStoneWall
           else
             Tile := teStoneFloor;
         end
-        else if (DY = CVillageRadius) and (Abs(DX - GateLaneOffset) <= 1) then
+        else if (DY = CVillageRadius) and (Abs(DX - CGateLaneOffset) <= 1) then
           Tile := teGate
         else if (Abs(DX) = CVillageRadius) or (DY = CVillageRadius) or
-          ((DY = -CutEdge) and (Abs(DX) >= WingHalfWidth)) then
+          ((DY = -CCutEdge) and (Abs(DX) >= CWingHalfWidth)) then
           Tile := teStoneWall
         else
           Tile := teStoneFloor;

@@ -391,9 +391,9 @@ end;
 
 function IntToRoman(Value: UInt): string;
 const
-  Arabic: array [0 .. 12] of UInt = (1000, 900, 500, 400, 100, 90, 50, 40,
+  CArabicValues: array [0 .. 12] of UInt = (1000, 900, 500, 400, 100, 90, 50, 40,
     10, 9, 5, 4, 1);
-  Roman: array [0 .. 12] of string = ('M', 'CM', 'D', 'CD', 'C', 'XC', 'L',
+  CRomanNumerals: array [0 .. 12] of string = ('M', 'CM', 'D', 'CD', 'C', 'XC', 'L',
     'XL', 'X', 'IX', 'V', 'IV', 'I');
 var
   I: UInt;
@@ -402,10 +402,10 @@ begin
   if (Value = 0) then
     Exit;
   for I := 0 to 12 do
-    while (Value >= Arabic[I]) do
+    while (Value >= CArabicValues[I]) do
     begin
-      Result := Result + Roman[I];
-      Dec(Value, Arabic[I]);
+      Result := Result + CRomanNumerals[I];
+      Dec(Value, CArabicValues[I]);
     end;
 end;
 
