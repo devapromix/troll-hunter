@@ -333,9 +333,7 @@ begin
   Player.Clear;
   Shops.New;
   MsgLog.Clear;
-  MsgLog.Add(Terminal.Colorize(Format('%s %s %s',
-    ['Welcome to Elvion!', 'You need to find and kill The King Troll!',
-    'Press ? for help.']), clAlarm));
+  MsgLog.Add(Terminal.Colorize('Welcome to Elvion! You need to find and kill The King Troll! Press ? for help.', clAlarm));
 end;
 
 function TGame.GetTitle: string;
