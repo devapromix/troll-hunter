@@ -5,8 +5,7 @@ interface
 uses
   Classes,
   Trollhunter.Types,
-  Trollhunter.Item.Common,
-  Trollhunter.Player;
+  Trollhunter.Item.Common;
 
 type
   TIntHelper = record helper for Int

@@ -47,9 +47,8 @@ var
 implementation
 
 uses
-  SysUtils,
   Math,
-  Trollhunter.Map,
+  SysUtils,
   Trollhunter.Effect,
   Trollhunter.Creature,
   Trollhunter.Attribute,
@@ -82,9 +81,9 @@ const
     BowTypeItems,                       // shBows
     DaggerTypeItems,                    // shDaggers
     VenomTypeItems                      // shVenoms
-  );
+    );
 
-{ TShop }
+  { TShop }
 
 procedure TShop.Add(const AItem: Item);
 begin
@@ -162,7 +161,7 @@ var
   LPlayerLevel: UInt;
   LAttempts: UInt;
 
-  function MatchesShop(const AID: TItemEnum): Boolean;
+  function MatchesShop(const AID: TItemEnum): boolean;
   begin
     case S of
       shTavern:
@@ -170,33 +169,33 @@ var
       shHealer:
         Result := efLife in ItemBase[AID].Effects;
       shMana:
-        Result := (efMana in ItemBase[AID].Effects) and
-          not(efLife in ItemBase[AID].Effects);
-    else
-      Result := ItemBase[AID].ItemType in CShopItemTypes[S];
+        Result := (efMana in ItemBase[AID].Effects) and not
+          (efLife in ItemBase[AID].Effects);
+      else
+        Result := ItemBase[AID].ItemType in CShopItemTypes[S];
     end;
   end;
 
-  function MatchesLevel(const AID: TItemEnum): Boolean;
+  function MatchesLevel(const AID: TItemEnum): boolean;
   begin
     Result := TItems.GetRequiredLevel(AID) <= LPlayerLevel;
   end;
 
   procedure RestrictShopAffixes(var AItem: Item);
   var
-    LHasPrefix, LHasSuffix, LProtectSuffix: Boolean;
+    LHasPrefix, LHasSuffix, LProtectSuffix: boolean;
   begin
     LHasPrefix := AItem.Prefix = 0;
     LHasSuffix := AItem.Identify = 0;
     LProtectSuffix := ItemBase[ID].ItemType in JewelryTypeItems;
     case Game.Difficulty of
       dfHell:
-        begin
-          if LHasPrefix then
-            AItem.Prefix := -1;
-          if LHasSuffix and not LProtectSuffix then
-            AItem.Identify := -1;
-        end;
+      begin
+        if LHasPrefix then
+          AItem.Prefix := -1;
+        if LHasSuffix and not LProtectSuffix then
+          AItem.Identify := -1;
+      end;
       dfHard:
         if LHasSuffix and not LProtectSuffix then
           AItem.Identify := -1;
@@ -211,10 +210,9 @@ var
     end;
   end;
 
-  function HasRareAffix(const AItem: Item): Boolean;
+  function HasRareAffix(const AItem: Item): boolean;
   begin
-    Result := ((AItem.Prefix > 0) and
-      PrefixBase[TPrefixEnum(AItem.Prefix)].Rare) or
+    Result := ((AItem.Prefix > 0) and PrefixBase[TPrefixEnum(AItem.Prefix)].Rare) or
       ((AItem.Identify > 0) and SuffixBase[TSuffixEnum(AItem.Identify)].Rare);
   end;
 
@@ -264,10 +262,10 @@ end;
 
 initialization
 
-Shops := TShops.Create;
+  Shops := TShops.Create;
 
 finalization
 
-FreeAndNil(Shops);
+  FreeAndNil(Shops);
 
 end.
