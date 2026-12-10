@@ -370,13 +370,13 @@ end;
 
 function TTalents.IsAvailable(const ATalent: TTalentEnum): boolean;
 var
-  NL: UInt;
+  LNextLevel: UInt;
 begin
-  NL := Self.NextLevel(ATalent);
+  LNextLevel := Self.NextLevel(ATalent);
   Result := (Player.HClass in TalentBase[ATalent].Classes) and
     (Player.HRace in TalentBase[ATalent].Races) and
-    (NL <= TalentBase[ATalent].MaxLevel) and
-    (Player.Attributes.Attrib[atLev].Value >= Self.RequiredPlayerLevel(ATalent, NL));
+    (LNextLevel <= TalentBase[ATalent].MaxLevel) and
+    (Player.Attributes.Attrib[atLev].Value >= Self.RequiredPlayerLevel(ATalent, LNextLevel));
 end;
 
 function TTalents.GetDescription(I: TTalentEnum): string;
