@@ -365,7 +365,9 @@ begin
   if not CanBuildCriticalStreak or not AHit then
     FCriticalStreak := 0
   else
-    FCriticalStreak := Min(CCriticalStreakMaxChance, FCriticalStreak + 1);
+    FCriticalStreak := Min(
+      Max(0, CCriticalStreakMaxChance - Skills.Skill[skDagger].Value),
+      CriticalStreakBonus + 1);
 end;
 
 procedure TPlayer.Backstab(Index: Int);
@@ -1422,6 +1424,8 @@ begin
 end;
 
 procedure TPlayer.Move(Dir: TDirectionEnum);
+const
+  CCriticalStreakDecayChance = 25;
 var
   FX, FY: UInt;
 begin
@@ -1460,6 +1464,10 @@ begin
     end
     else
     begin
+      if (FX <> X) or (FY <> Y) then
+        if CanBuildCriticalStreak and (CriticalStreakBonus > 0) then
+          if Utils.Chance(CCriticalStreakDecayChance) then
+            FCriticalStreak := CriticalStreakBonus - 1;
       X := FX;
       Y := FY;
       if ((Direction[Dir].X <> 0) or (Direction[Dir].Y <> 0)) then
