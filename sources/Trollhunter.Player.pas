@@ -50,6 +50,7 @@ const
   // Talents
   MinPrm = 1;
   TalentPrm = 3;
+  CCriticalStreakMaxChance = 90;
   AttribPrm = 7;
 
 type
@@ -65,6 +66,7 @@ type
     FGold: Int;
     FKiller: string;
     FWeaponSkill: TSkillEnum;
+    FCriticalStreak: UInt;
     FRace: TRaceEnum;
     FClass: TClassEnum;
     FItemIsSell: Boolean;
@@ -87,6 +89,9 @@ type
     FBowMinDamage: UInt;
     FBowMaxDamage: UInt;
     FManaShieldPercent: UInt;
+    function CanBuildCriticalStreak: Boolean;
+    function MeleeCriticalChance: UInt;
+    procedure RecordDaggerAttack(AHit: Boolean);
     function IdentifyInventoryItem(Index: Int): Boolean;
     function GetVision: UInt;
     procedure Empty;
@@ -146,6 +151,7 @@ type
     function FireModeTarget: Int;
     function WeaponFireRange: UInt;
     function FireRange: UInt;
+    function CriticalStreakBonus: UInt;
     function RangedMinDamage: UInt;
     function RangedMaxDamage: UInt;
     function CanRangedAttack: boolean;
@@ -320,6 +326,48 @@ begin
   MsgLog.Add(Format('You poison %s.', [AThe]));
 end;
 
+function TPlayer.CanBuildCriticalStreak: Boolean;
+var
+  LIndex: Int;
+  LWeapon: Item;
+begin
+  Result := False;
+  if (Talents = nil) or (HClass <> clThief) then
+    Exit;
+  if not Talents.IsTalent(tlCritical_Streak) then
+    Exit;
+  LIndex := GetEquippedIndex(stMainHand);
+  if LIndex < 0 then
+    Exit;
+  LWeapon := Items_Inventory_GetItem(LIndex);
+  Result := (ItemBase[TItemEnum(LWeapon.ItemID)].ItemType in DaggerTypeItems);
+end;
+
+function TPlayer.CriticalStreakBonus: UInt;
+begin
+  Result := 0;
+  if CanBuildCriticalStreak then
+    Result := Min(FCriticalStreak,
+      Max(0, CCriticalStreakMaxChance - Skills.Skill[skDagger].Value));
+end;
+
+function TPlayer.MeleeCriticalChance: UInt;
+begin
+  if CanBuildCriticalStreak then
+    Result := Min(CCriticalStreakMaxChance,
+      Skills.Skill[skDagger].Value + CriticalStreakBonus)
+  else
+    Result := Skills.Skill[FWeaponSkill].Value;
+end;
+
+procedure TPlayer.RecordDaggerAttack(AHit: Boolean);
+begin
+  if not CanBuildCriticalStreak or not AHit then
+    FCriticalStreak := 0
+  else
+    FCriticalStreak := Min(CCriticalStreakMaxChance, FCriticalStreak + 1);
+end;
+
 procedure TPlayer.Backstab(Index: Int);
 const
   CBackstabDamageMultiplier = 2;
@@ -342,11 +390,13 @@ begin
   begin
     MsgLog.Add(Format('You miss %s.', [The]));
     SatPerTurn := Ord(Game.Difficulty) + 9;
+    RecordDaggerAttack(False);
     AddTurn;
     Exit;
   end;
   Mob.Attributes.Modify(atLife, -Dam);
   MsgLog.Add(Format('You backstab %s (%d).', [The, Dam]));
+  RecordDaggerAttack(True);
   ApplyWeaponPoison(Mob, The);
   Skills.DoSkillChance(skStealth, 75);
   Skills.DoSkill(skDagger);
@@ -373,6 +423,7 @@ var
     MsgLog.Add(Format('You miss %s.', [The]));
     // MsgLog.Add(Format('You fail to hurt %s.', [The]));
     SatPerTurn := Ord(Game.Difficulty) + 3;
+    RecordDaggerAttack(False);
   end;
 
 begin
@@ -389,7 +440,7 @@ begin
   end;
   LWasStealthed := StatusEffects.IsStatusEffect(seStealth);
   BreakStealth;
-  if LWasStealthed and (FWeaponSkill = skDagger) then
+  if LWasStealthed and ((FWeaponSkill = skDagger) or CanBuildCriticalStreak) then
   begin
     Backstab(Index);
     Exit;
@@ -416,7 +467,7 @@ begin
       Inc(Dam, Dam div CStealthDamageBonusDivisor);
     // Critical hits...     .
     Ch := Math.RandomRange(0, 100);
-    Cr := Skills.Skill[FWeaponSkill].Value;
+    Cr := MeleeCriticalChance;
     if ((Ch < Cr) and not StatusEffects.IsStatusEffect(seWeak)) then
     begin
       if (Ch > (Cr div 10)) then
@@ -443,6 +494,7 @@ begin
     // Attack
     Mob.Attributes.Modify(atLife, -Dam);
     MsgLog.Add(Format('You hit %s (%d).', [The, Dam]));
+    RecordDaggerAttack(True);
     // Poison
     ApplyWeaponPoison(Mob, The);
     // Break weapon
@@ -1229,6 +1281,8 @@ begin
     2, 2, UIntMax));
   for Attrib := AttrLow to AttrHigh do
     Attributes.SetValue(Attrib, FAttrib[Attrib]);
+  if not CanBuildCriticalStreak then
+    FCriticalStreak := 0;
 
   // if StatusEffects.IsStatusEffect(abWeightless) then;
   // Your pack seems featherweight! -- Your pack seems much heavier!
@@ -1247,6 +1301,7 @@ begin
   Gold := 0;
   MaxMap := 0;
   FWeaponSkill := skNone;
+  FCriticalStreak := 0;
   FBowLevel := 0;
   FBowMinDamage := 0;
   FBowMaxDamage := 0;
@@ -1580,6 +1635,8 @@ begin
   end;
   // Replace
   I := Items_Inventory_EquipItem(Index);
+  if ItemBase[TItemEnum(FItem.ItemID)].ItemType in WeaponTypeItems then
+    FCriticalStreak := 0;
   if (I > -1) then
     UnEquip(I);
   // Equip
@@ -1595,6 +1652,8 @@ begin
   if (Items_Inventory_UnEquipItem(Index) > 0) then
   begin
     FItem := Items_Inventory_GetItem(Index);
+    if ItemBase[TItemEnum(FItem.ItemID)].ItemType in WeaponTypeItems then
+      FCriticalStreak := 0;
     MsgLog.Add(Format('You unequip %s.', [Items.GetNameThe(FItem)]));
     Self.Calc;
     Wait;

@@ -22,7 +22,7 @@ type
     tlBodybuilding, tlMeditation, tlEnchant_Item, tlCareful, tlElven_Grace,
     tlIron_Skin, tlHardy, tlCharged, tlShadowcraft, tlAgility, tlAcrobatics,
     tlAlertness, tlEvasion, tlTreasure_Hunter, tlGold_Finder, tlSurvival,
-    tlPoison_Mastery, tlArcane_Studies);
+    tlPoison_Mastery, tlArcane_Studies, tlCritical_Streak);
 
 type
   TClassSet = set of TClassEnum;
@@ -189,7 +189,11 @@ const
 
     // Arcane Studies
     (Level: 5; MaxLevel: 3; Effects: []; Classes: [clMage]; Races: AllRaces;
-    Description: 'Deeper study of the arcane arts lets you master more powerful spells')
+    Description: 'Deeper study of the arcane arts lets you master more powerful spells'),
+
+    // Critical Streak
+    (Level: 5; MaxLevel: 1; Effects: []; Classes: [clThief]; Races: [rcElf];
+    Description: 'Each dagger hit sharpens your deadly focus. A miss breaks the streak')
     );
 
 type

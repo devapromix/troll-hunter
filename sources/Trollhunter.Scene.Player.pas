@@ -36,6 +36,7 @@ uses
   Trollhunter.UI,
   Trollhunter.Terminal,
   Trollhunter.Skill,
+  Trollhunter.Talent,
   Trollhunter.Creature,
   Trollhunter.Projectile.Types,
   Trollhunter.Spellbook,
@@ -129,6 +130,9 @@ begin
     Player.Attributes.Attrib[atMinDamage].Value, MinDamMax);
   Add('Max Damage', UI.Icon(icSword), 'Darker Yellow',
     Player.Attributes.Attrib[atMaxDamage].Value, MaxDamMax);
+  if Player.Talents.IsTalent(tlCritical_Streak) then
+    Terminal.Print(X, Y + (D * 2), Format('Critical Streak: +%d%%',
+      [Player.CriticalStreakBonus]), TK_ALIGN_CENTER);
 end;
 
 procedure TScenePlayer.RenderInfo;
