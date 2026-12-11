@@ -216,7 +216,6 @@ uses
   Trollhunter.Weather,
   Trollhunter.Item.Shop,
   BearLibTerminal,
-  Trollhunter.Ability,
   Trollhunter.Dialog,
   Trollhunter.Projectile.Types,
   Trollhunter.Item.Affixes,

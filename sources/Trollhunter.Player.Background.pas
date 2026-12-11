@@ -8,7 +8,6 @@ function GetPlayerBackground(): string;
 implementation
 
 uses
-  Math,
   SysUtils,
   Classes,
   Trollhunter.Terminal;

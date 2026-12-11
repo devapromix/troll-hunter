@@ -98,8 +98,6 @@ uses
   Trollhunter.Item,
   Trollhunter.Terminal,
   Trollhunter.Game,
-  Trollhunter.Creature,
-  Trollhunter.Attribute,
   Trollhunter.Scenes,
   Trollhunter.Helpers,
   Trollhunter.Map.Village;
