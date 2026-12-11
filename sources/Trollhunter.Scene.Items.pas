@@ -22,7 +22,6 @@ uses
   Trollhunter.Player,
   Trollhunter.Item,
   Trollhunter.Item.Common,
-  Trollhunter.Item.Types,
   Trollhunter.Item.Dungeon,
   Trollhunter.Map,
   Trollhunter.Helpers,

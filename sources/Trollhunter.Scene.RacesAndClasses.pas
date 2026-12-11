@@ -41,13 +41,11 @@ uses
   Trollhunter.Terminal,
   Trollhunter.Player,
   Trollhunter.Attribute,
-  Trollhunter.Ability,
   Trollhunter.Game,
   Trollhunter.Player.Races,
   Trollhunter.Player.Classes,
   Trollhunter.UI,
   Trollhunter.Statistic,
-  Trollhunter.Skill,
   Trollhunter.Player.Name,
   Trollhunter.Player.Types,
   Trollhunter.Player.Background,
@@ -247,7 +245,7 @@ end;
 procedure TSceneClass.Render;
 var
   I: UInt;
-  C: TClassEnum;
+  LClass: TClassEnum;
   ItemsSize: TSize;
 
   procedure Add(const AName: string);
@@ -257,9 +255,9 @@ var
     L := Chr(I + Ord('A'));
     Terminal.ForegroundColor(clWhite);
     Terminal.Print(1, Y, UI.KeyToStr(L));
-    if (C = Player.HClass) then
+    if (LClass = Player.HClass) then
       Terminal.ForegroundColor(clYellow)
-    else if not (C in RaceProp[Player.HRace].RecommendedClasses) then
+    else if not (LClass in RaceProp[Player.HRace].RecommendedClasses) then
       Terminal.ForegroundColor(clLightGray)
     else
       Terminal.ForegroundColor(clWhite);
@@ -272,13 +270,13 @@ begin
   UI.Title('Choose a class');
   I := 0;
   Y := 2;
-  for C := Low(TClassEnum) to High(TClassEnum) do
-    Add(Trollhunter.Player.Classes.Classes.GetName(C));
+  for LClass := Low(TClassEnum) to High(TClassEnum) do
+    Add(Trollhunter.Player.Classes.Classes.GetName(LClass));
 
   inherited Render;
 
-  ItemsSize := Terminal.Print(DX, 16, CX + 15, 2, 'Items' + ': ' + Terminal.Colorize(
-    Classes.GetItems(Player.HClass), 'Lush'), TK_ALIGN_TOP);
+  ItemsSize := Terminal.Print(DX, 16, CX + 15, 2, 'Items' + ': ' +
+    Terminal.Colorize(Classes.GetItems(Player.HClass), 'Lush'), TK_ALIGN_TOP);
 
   Terminal.Print(DX, 18, 'Skills' + ': ' + Terminal.Colorize(
     Classes.GetSkills(Player.HClass), 'Lush'));

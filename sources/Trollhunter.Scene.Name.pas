@@ -19,13 +19,10 @@ uses
   Trollhunter.UI,
   BearLibTerminal,
   Trollhunter.Terminal,
-  Trollhunter.Attribute,
-  Trollhunter.Statistic,
   Trollhunter.Player,
   Trollhunter.Player.Helpers,
   Trollhunter.Game,
   Trollhunter.Player.Name,
-  Trollhunter.Player.Races,
   Trollhunter.Scene.Talents,
   Trollhunter.Map;
 

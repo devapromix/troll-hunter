@@ -57,9 +57,7 @@ uses
   Trollhunter.Projectile.Types,
   Trollhunter.Item.Dungeon,
   Trollhunter.Item.Inventory,
-  Trollhunter.Statistic,
   Trollhunter.Item,
-  Trollhunter.Item.Types,
   Trollhunter.Map,
   Trollhunter.Ability,
   Trollhunter.Spellbook;

@@ -6,7 +6,6 @@ uses
   Classes,
   Trollhunter.Scenes,
   Trollhunter.Types,
-  Trollhunter.Item.Common,
   Trollhunter.Game,
   Trollhunter.Attribute;
 
