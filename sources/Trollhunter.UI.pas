@@ -3,8 +3,7 @@ unit Trollhunter.UI;
 interface
 
 uses
-  Trollhunter.Types,
-  Trollhunter.UI.Log;
+  Trollhunter.Types;
 
 type
   TIconEnum = (icMale, icFemale, icPlus, icCharg, icQuestion, icTorch, icFlag,

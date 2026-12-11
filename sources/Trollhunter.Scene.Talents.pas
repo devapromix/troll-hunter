@@ -27,7 +27,6 @@ uses
   Trollhunter.Game,
   Trollhunter.Player,
   Trollhunter.Player.Name,
-  Trollhunter.Attribute,
   Trollhunter.UI.Log,
   Trollhunter.Terminal,
   Trollhunter.UI;
