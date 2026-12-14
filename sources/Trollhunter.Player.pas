@@ -308,7 +308,7 @@ procedure TPlayer.ApplyWeaponPoison(AMob: TMob; const AThe: string;
   AIsBackstab: Boolean);
 const
   CThiefPoisonSkillBonus = 2;
-  CVenomousOpeningTurnsPerRank = 2;
+  CVenomousAmbushTurnsPerRank = 2;
 var
   LWeaponIndex: Int;
   LVenomousRank, LSlowedTurns: Int;
@@ -331,10 +331,10 @@ begin
   MsgLog.Add(Format('You poison %s.', [AThe]));
   if AIsBackstab and (HClass = clThief) and not AMob.IsDead then
   begin
-    LVenomousRank := Talents.GetLevel(tlVenomous_Opening);
+    LVenomousRank := Talents.GetLevel(tlVenomous_Ambush);
     if LVenomousRank > 0 then
     begin
-      LSlowedTurns := CVenomousOpeningTurnsPerRank * LVenomousRank;
+      LSlowedTurns := CVenomousAmbushTurnsPerRank * LVenomousRank;
       AMob.StatusEffects.StatusEffect[seSlowed] := Max(
         AMob.StatusEffects.StatusEffect[seSlowed], LSlowedTurns);
       MsgLog.Add(Format('Your venom slows %s.', [AThe]));

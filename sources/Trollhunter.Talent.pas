@@ -22,7 +22,7 @@ type
     tlBodybuilding, tlMeditation, tlEnchant_Item, tlCareful, tlElven_Grace,
     tlIron_Skin, tlHardy, tlCharged, tlShadowcraft, tlAgility, tlAcrobatics,
     tlAlertness, tlEvasion, tlTreasure_Hunter, tlGold_Finder, tlSurvival,
-    tlPoison_Mastery, tlArcane_Studies, tlCritical_Streak, tlVenomous_Opening);
+    tlPoison_Mastery, tlArcane_Studies, tlCritical_Streak, tlVenomous_Ambush);
 
 type
   TClassSet = set of TClassEnum;
