@@ -22,7 +22,7 @@ type
     tlBodybuilding, tlMeditation, tlEnchant_Item, tlCareful, tlElven_Grace,
     tlIron_Skin, tlHardy, tlCharged, tlShadowcraft, tlAgility, tlAcrobatics,
     tlAlertness, tlEvasion, tlTreasure_Hunter, tlGold_Finder, tlSurvival,
-    tlPoison_Mastery, tlArcane_Studies, tlCritical_Streak);
+    tlPoison_Mastery, tlArcane_Studies, tlCritical_Streak, tlVenomous_Opening);
 
 type
   TClassSet = set of TClassEnum;
@@ -193,7 +193,10 @@ const
 
     // Critical Streak
     (Level: 5; MaxLevel: 1; Effects: []; Classes: [clThief]; Races: [rcElf];
-    Description: 'Each dagger hit sharpens your deadly focus. A miss breaks the streak')
+    Description: 'Each dagger hit sharpens your deadly focus. A miss breaks the streak'),
+
+    (Level: 5; MaxLevel: 2; Effects: []; Classes: [clThief]; Races: AllRaces;
+    Description: 'A poisoned strike from the shadows leaves your foe struggling to keep pace')
     );
 
 type

@@ -89,6 +89,7 @@ type
     FBowMinDamage: UInt;
     FBowMaxDamage: UInt;
     FManaShieldPercent: UInt;
+    function HasMainHandDagger: Boolean;
     function CanBuildCriticalStreak: Boolean;
     function MeleeCriticalChance: UInt;
     procedure RecordDaggerAttack(AHit: Boolean);
@@ -135,7 +136,8 @@ type
     procedure Defeat(AKiller: string = '');
     procedure MeleeAttack(Index: Int);
     procedure Backstab(Index: Int);
-    procedure ApplyWeaponPoison(AMob: TMob; const AThe: string);
+    procedure ApplyWeaponPoison(AMob: TMob; const AThe: string;
+      AIsBackstab: Boolean = False);
     procedure BreakStealth;
     procedure UseCharge;
     procedure BuildFireTargets(ARange: UInt);
@@ -302,11 +304,14 @@ begin
   end;
 end;
 
-procedure TPlayer.ApplyWeaponPoison(AMob: TMob; const AThe: string);
+procedure TPlayer.ApplyWeaponPoison(AMob: TMob; const AThe: string;
+  AIsBackstab: Boolean);
 const
   CThiefPoisonSkillBonus = 2;
+  CVenomousOpeningTurnsPerRank = 2;
 var
   LWeaponIndex: Int;
+  LVenomousRank, LSlowedTurns: Int;
   LWeapon: Item;
 begin
   LWeaponIndex := GetEquippedIndex(stMainHand);
@@ -324,23 +329,38 @@ begin
   LWeapon.Value := Game.EnsureRange(LWeapon.Value - 1, UIntMax);
   Items_Inventory_SetItem(LWeaponIndex, LWeapon);
   MsgLog.Add(Format('You poison %s.', [AThe]));
+  if AIsBackstab and (HClass = clThief) and not AMob.IsDead then
+  begin
+    LVenomousRank := Talents.GetLevel(tlVenomous_Opening);
+    if LVenomousRank > 0 then
+    begin
+      LSlowedTurns := CVenomousOpeningTurnsPerRank * LVenomousRank;
+      AMob.StatusEffects.StatusEffect[seSlowed] := Max(
+        AMob.StatusEffects.StatusEffect[seSlowed], LSlowedTurns);
+      MsgLog.Add(Format('Your venom slows %s.', [AThe]));
+    end;
+  end;
 end;
 
-function TPlayer.CanBuildCriticalStreak: Boolean;
+function TPlayer.HasMainHandDagger: Boolean;
 var
   LIndex: Int;
   LWeapon: Item;
 begin
   Result := False;
-  if (Talents = nil) or (HClass <> clThief) then
-    Exit;
-  if not Talents.IsTalent(tlCritical_Streak) then
-    Exit;
   LIndex := GetEquippedIndex(stMainHand);
   if LIndex < 0 then
     Exit;
   LWeapon := Items_Inventory_GetItem(LIndex);
   Result := (ItemBase[TItemEnum(LWeapon.ItemID)].ItemType in DaggerTypeItems);
+end;
+
+function TPlayer.CanBuildCriticalStreak: Boolean;
+begin
+  Result := False;
+  if (Talents = nil) or (HClass <> clThief) then
+    Exit;
+  Result := Talents.IsTalent(tlCritical_Streak) and HasMainHandDagger;
 end;
 
 function TPlayer.CriticalStreakBonus: UInt;
@@ -399,7 +419,7 @@ begin
   Mob.Attributes.Modify(atLife, -Dam);
   MsgLog.Add(Format('You backstab %s (%d).', [The, Dam]));
   RecordDaggerAttack(True);
-  ApplyWeaponPoison(Mob, The);
+  ApplyWeaponPoison(Mob, The, True);
   Skills.DoSkillChance(skStealth, 75);
   Skills.DoSkill(skDagger);
   if ((Math.RandomRange(0, 7 - Ord(Game.Difficulty)) = 0) and not Mode.Wizard) then
@@ -442,7 +462,8 @@ begin
   end;
   LWasStealthed := StatusEffects.IsStatusEffect(seStealth);
   BreakStealth;
-  if LWasStealthed and ((FWeaponSkill = skDagger) or CanBuildCriticalStreak) then
+  if LWasStealthed and ((FWeaponSkill = skDagger) or
+    ((HClass = clThief) and HasMainHandDagger)) then
   begin
     Backstab(Index);
     Exit;

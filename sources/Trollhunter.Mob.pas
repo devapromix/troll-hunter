@@ -1118,7 +1118,7 @@ begin
     (Player.GetDist(X, Y) <= Player.Vision) then
   begin
     The := GetCapit(GetDescThe(Mobs.GetName(TMobEnum(ID))));
-    MsgLog.Add(Format('The slowing magic fades from %s.', [The]));
+    MsgLog.Add(Format('The slowing effect fades from %s.', [The]));
   end;
   if IsDead then
     Defeat;
