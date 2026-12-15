@@ -65,7 +65,6 @@ type
     FLook: boolean;
     FGold: Int;
     FKiller: string;
-    FWeaponSkill: TSkillEnum;
     FCriticalStreak: UInt;
     FRace: TRaceEnum;
     FClass: TClassEnum;
@@ -89,9 +88,12 @@ type
     FBowMinDamage: UInt;
     FBowMaxDamage: UInt;
     FManaShieldPercent: UInt;
+    function GetWeaponSkill(ASlot: TSlotType): TSkillEnum;
+    function GetMeleeWeaponSkill: TSkillEnum;
+    function GetRangedWeaponSkill: TSkillEnum;
     function HasMainHandDagger: Boolean;
     function CanBuildCriticalStreak: Boolean;
-    function MeleeCriticalChance: UInt;
+    function MeleeCriticalChance(ASkill: TSkillEnum): UInt;
     procedure RecordDaggerAttack(AHit: Boolean);
     function IdentifyInventoryItem(Index: Int): Boolean;
     function GetVision: UInt;
@@ -104,7 +106,8 @@ type
     property Vision: UInt read GetVision;
     property MaxMap: UInt read FMaxMap write FMaxMap;
     property Look: boolean read FLook write FLook;
-    property WeaponSkill: TSkillEnum read FWeaponSkill;
+    property MeleeWeaponSkill: TSkillEnum read GetMeleeWeaponSkill;
+    property RangedWeaponSkill: TSkillEnum read GetRangedWeaponSkill;
     property FireMode: boolean read FFireMode;
     property MagicMode: boolean read FMagicMode;
     property FireIndex: Int read FFireIndex;
@@ -342,17 +345,41 @@ begin
   end;
 end;
 
-function TPlayer.HasMainHandDagger: Boolean;
+function TPlayer.GetWeaponSkill(ASlot: TSlotType): TSkillEnum;
 var
   LIndex: Int;
   LWeapon: Item;
 begin
-  Result := False;
-  LIndex := GetEquippedIndex(stMainHand);
+  Result := skNone;
+  LIndex := GetEquippedIndex(ASlot);
   if LIndex < 0 then
     Exit;
   LWeapon := Items_Inventory_GetItem(LIndex);
-  Result := (ItemBase[TItemEnum(LWeapon.ItemID)].ItemType in DaggerTypeItems);
+  case ItemBase[TItemEnum(LWeapon.ItemID)].ItemType of
+    itBlade: Result := skBlade;
+    itAxe: Result := skAxe;
+    itSpear: Result := skSpear;
+    itMace: Result := skMace;
+    itStaff: Result := skStaff;
+    itWand: Result := skWand;
+    itDagger: Result := skDagger;
+    itBow: Result := skBow;
+  end;
+end;
+
+function TPlayer.GetMeleeWeaponSkill: TSkillEnum;
+begin
+  Result := GetWeaponSkill(stMainHand);
+end;
+
+function TPlayer.GetRangedWeaponSkill: TSkillEnum;
+begin
+  Result := GetWeaponSkill(stRanged);
+end;
+
+function TPlayer.HasMainHandDagger: Boolean;
+begin
+  Result := MeleeWeaponSkill = skDagger;
 end;
 
 function TPlayer.CanBuildCriticalStreak: Boolean;
@@ -371,13 +398,13 @@ begin
       Max(0, CCriticalStreakMaxChance - Skills.Skill[skDagger].Value));
 end;
 
-function TPlayer.MeleeCriticalChance: UInt;
+function TPlayer.MeleeCriticalChance(ASkill: TSkillEnum): UInt;
 begin
   if CanBuildCriticalStreak then
     Result := Min(CCriticalStreakMaxChance,
       Skills.Skill[skDagger].Value + CriticalStreakBonus)
   else
-    Result := Skills.Skill[FWeaponSkill].Value;
+    Result := Skills.Skill[ASkill].Value;
 end;
 
 procedure TPlayer.RecordDaggerAttack(AHit: Boolean);
@@ -439,6 +466,7 @@ var
   Dam, Cr, TargetDV, AccBonus: UInt;
   CrStr, The: string;
   LWasStealthed: boolean;
+  LWeaponSkill: TSkillEnum;
 
   procedure Miss();
   begin
@@ -460,10 +488,10 @@ begin
     GenRandomNPCWelcomeText;
     Exit;
   end;
+  LWeaponSkill := MeleeWeaponSkill;
   LWasStealthed := StatusEffects.IsStatusEffect(seStealth);
   BreakStealth;
-  if LWasStealthed and ((FWeaponSkill = skDagger) or
-    ((HClass = clThief) and HasMainHandDagger)) then
+  if LWasStealthed and (LWeaponSkill = skDagger) then
   begin
     Backstab(Index);
     Exit;
@@ -490,7 +518,7 @@ begin
       Inc(Dam, Dam div CStealthDamageBonusDivisor);
     // Critical hits...     .
     Ch := Math.RandomRange(0, 100);
-    Cr := MeleeCriticalChance;
+    Cr := MeleeCriticalChance(LWeaponSkill);
     if ((Ch < Cr) and not StatusEffects.IsStatusEffect(seWeak)) then
     begin
       if (Ch > (Cr div 10)) then
@@ -525,7 +553,7 @@ begin
       BreakItem(stMainHand);
     if (CrStr <> '') then
       MsgLog.Add(Terminal.Colorize(CrStr, clAlarm));
-    Skills.DoWeaponSkill;
+    Skills.DoWeaponSkill(LWeaponSkill);
     // Victory
     if Mob.IsDead then
       Mob.Defeat;
@@ -563,6 +591,7 @@ var
   Dam, Cr, TargetDV, AccBonus, Dist, RMin, RMax: UInt;
   CrStr, The: string;
   LWasStealthed: boolean;
+  LWeaponSkill: TSkillEnum;
 
   procedure Miss();
   begin
@@ -587,7 +616,13 @@ begin
     Self.MeleeAttack(Index);
     Exit;
   end;
-  if (FWeaponSkill = skWand) then
+  LWeaponSkill := RangedWeaponSkill;
+  if not (LWeaponSkill in [skBow, skWand]) then
+  begin
+    FireModeExit;
+    Exit;
+  end;
+  if (LWeaponSkill = skWand) then
   begin
     if not Self.HasCharges then
     begin
@@ -597,7 +632,7 @@ begin
     end;
     Self.UseCharge;
   end;
-  if (FWeaponSkill = skBow) then
+  if (LWeaponSkill = skBow) then
   begin
     if not Self.HasQuiver then
     begin
@@ -645,7 +680,7 @@ begin
       Inc(Dam, Dam div CStealthDamageBonusDivisor);
     // Critical hit (ranged weapons only ever land a "good hit")
     Ch := Math.RandomRange(0, 100);
-    Cr := Skills.Skill[FWeaponSkill].Value;
+    Cr := Skills.Skill[LWeaponSkill].Value;
     if (Ch < Cr) and not StatusEffects.IsStatusEffect(seWeak) then
     begin
       V := CRangedCritMultiplier;
@@ -662,9 +697,9 @@ begin
     end;
     // Attack
     Mob.Attributes.Modify(atLife, -Dam);
-    if (FWeaponSkill = skWand) then
+    if (LWeaponSkill = skWand) then
       MsgLog.Add(Format('Your charge hits %s (%d).', [The, Dam]))
-    else if (FWeaponSkill = skBow) then
+    else if (LWeaponSkill = skBow) then
     begin
       MsgLog.Add(Format('Your arrow hits %s (%d).', [The, Dam]));
       if StatusEffects.IsStatusEffect(seAiming) then
@@ -679,12 +714,12 @@ begin
     // Break weapon
     if ((Math.RandomRange(0, 15 - Ord(Game.Difficulty)) = 0) and not Mode.Wizard) then
       BreakItem(stRanged)
-    else if (FWeaponSkill <> skWand) and
+    else if (LWeaponSkill <> skWand) and
       ((Math.RandomRange(0, 20 - Ord(Game.Difficulty)) = 0) and not Mode.Wizard) then
       BreakItem(stQuiver);
     if (CrStr <> '') then
       MsgLog.Add(Terminal.Colorize(CrStr, clAlarm));
-    Skills.DoWeaponSkill;
+    Skills.DoWeaponSkill(LWeaponSkill);
     // Victory
     if Mob.IsDead then
       Mob.Defeat;
@@ -885,7 +920,7 @@ end;
 
 function TPlayer.CanFire: boolean;
 begin
-  Result := (FWeaponSkill = skBow) or (FWeaponSkill = skWand);
+  Result := RangedWeaponSkill in [skBow, skWand];
 end;
 
 procedure TPlayer.BuildFireTargets(ARange: UInt);
@@ -956,7 +991,7 @@ begin
     MsgLog.Add('You need a bow or wand equipped to do that.');
     Exit;
   end;
-  if (FWeaponSkill <> skWand) then
+  if (RangedWeaponSkill <> skWand) then
   begin
     if not Self.HasQuiver then
     begin
@@ -1063,8 +1098,12 @@ end;
 
 function TPlayer.CanRangedAttack: boolean;
 begin
-  Result := Self.CanFire and (((FWeaponSkill = skWand) and Self.HasCharges) or
-    (Self.HasQuiver and not Self.IsQuiverBroken and Self.HasArrows));
+  case RangedWeaponSkill of
+    skWand: Result := Self.HasCharges;
+    skBow: Result := Self.HasQuiver and not Self.IsQuiverBroken and Self.HasArrows;
+  else
+    Result := False;
+  end;
 end;
 
 procedure TPlayer.FireModeExit;
@@ -1159,30 +1198,6 @@ var
       FAttrib[I] := 0;
   end;
 
-  function GetSkill(const Value: TItemType): TSkillEnum;
-  begin
-    case Value of
-      itBlade:
-        Result := skBlade;
-      itAxe:
-        Result := skAxe;
-      itSpear:
-        Result := skSpear;
-      itMace:
-        Result := skMace;
-      itStaff:
-        Result := skStaff;
-      itWand:
-        Result := skWand;
-      itDagger:
-        Result := skDagger;
-      itBow:
-        Result := skBow;
-      else
-        Result := skNone;
-    end;
-  end;
-
   procedure LoAttrib(Attrib: TAttribEnum);
   begin
     Attributes.SetValue(Attrib, Attributes.Attrib[Attrib].Value div 2);
@@ -1195,6 +1210,9 @@ var
 
 begin
   Light := 0;
+  FBowLevel := 0;
+  FBowMinDamage := 0;
+  FBowMaxDamage := 0;
   ClearAttrib();
   FCount := Items_Inventory_GetCount().InRange(ItemMax);
   for I := 0 to FCount - 1 do
@@ -1229,9 +1247,6 @@ begin
         AddAttrib(atLifeAfEachKill, Items.GetBonus(FItem, btLifeAfEachKill));
         AddAttrib(atManaAfEachKill, Items.GetBonus(FItem, btManaAfEachKill));
       end;
-      if (ItemBase[ID].SlotType = stMainHand) or
-        (ItemBase[ID].SlotType = stRanged) then
-        FWeaponSkill := GetSkill(ItemBase[ID].ItemType);
       if (ItemBase[ID].SlotType = stRanged) then
       begin
         FBowLevel := FItem.Level;
@@ -1323,7 +1338,6 @@ begin
   Attributes.SetValue(atSat, SatiatedMax);
   Gold := 0;
   MaxMap := 0;
-  FWeaponSkill := skNone;
   FCriticalStreak := 0;
   FBowLevel := 0;
   FBowMinDamage := 0;

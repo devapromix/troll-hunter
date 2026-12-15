@@ -399,7 +399,7 @@ begin
   TY := Mobs.Mob[Index].Y;
   SX := Math.Sign(TX - Int(Player.X));
   SY := Math.Sign(TY - Int(Player.Y));
-  LSymbol := Projectile.GetSymbol(SX, SY, Player.WeaponSkill);
+  LSymbol := Projectile.GetSymbol(SX, SY, Player.RangedWeaponSkill);
   RenderProjectileFly(TX, TY, LSymbol);
   Player.RangedAttack(Index);
   Player.FireModeEnter;

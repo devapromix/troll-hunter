@@ -41,13 +41,13 @@ type
     property Skill[I: TSkillEnum]: TSkill read GetSkill write SetSkill;
     procedure DoSkill(ASkill: TSkillEnum; AExpValue: UInt = 1);
     procedure DoSkillChance(ASkill: TSkillEnum; AChance: UInt = 1);
-    procedure DoWeaponSkill;
+    procedure DoWeaponSkill(ASkill: TSkillEnum);
     procedure TryAwarenessSkill;
-    procedure TryDodgeSkill;
-    procedure TryAthleticsSkill;
-    procedure TryConcentrationSkill;
-    procedure TryBodybuildingSkill;
-    procedure TryMeditationSkill;
+    procedure TryDodgeSkill(ASkill: TSkillEnum);
+    procedure TryAthleticsSkill(ASkill: TSkillEnum);
+    procedure TryConcentrationSkill(ASkill: TSkillEnum);
+    procedure TryBodybuildingSkill(ASkill: TSkillEnum);
+    procedure TryMeditationSkill(ASkill: TSkillEnum);
     procedure Modify(I: TSkillEnum; Value: Int);
     function GetName(I: TSkillEnum): string;
     class function GetSkillExpMax: UInt;
@@ -223,15 +223,15 @@ begin
     Self.DoSkill(ASkill, AValue);
 end;
 
-procedure TSkills.TryDodgeSkill;
+procedure TSkills.TryDodgeSkill(ASkill: TSkillEnum);
 const
   CElfDodgeSkillBonus = 1;
 var
   LValue, LChance: UInt;
 begin
-  if not (Player.WeaponSkill in [skBlade .. skBow]) then
+  if not (ASkill in [skBlade .. skBow]) then
     Exit;
-  with CWeaponSkillTable[Player.WeaponSkill].Dodge do
+  with CWeaponSkillTable[ASkill].Dodge do
   begin
     LValue := Value;
     LChance := Chance;
@@ -247,15 +247,15 @@ begin
   Self.TryWeaponSkill(skDodge, LValue, LChance);
 end;
 
-procedure TSkills.TryAthleticsSkill;
+procedure TSkills.TryAthleticsSkill(ASkill: TSkillEnum);
 const
   CDwarfAthleticsSkillBonus = 1;
 var
   LValue, LChance: UInt;
 begin
-  if not (Player.WeaponSkill in [skBlade .. skBow]) then
+  if not (ASkill in [skBlade .. skBow]) then
     Exit;
-  with CWeaponSkillTable[Player.WeaponSkill].Athletics do
+  with CWeaponSkillTable[ASkill].Athletics do
   begin
     LValue := Value;
     LChance := Chance;
@@ -271,36 +271,36 @@ begin
   Self.TryWeaponSkill(skAthletics, LValue, LChance);
 end;
 
-procedure TSkills.TryConcentrationSkill;
+procedure TSkills.TryConcentrationSkill(ASkill: TSkillEnum);
 begin
-  if Player.WeaponSkill in [skBlade .. skBow] then
-    with CWeaponSkillTable[Player.WeaponSkill].Concentration do
+  if ASkill in [skBlade .. skBow] then
+    with CWeaponSkillTable[ASkill].Concentration do
       Self.TryWeaponSkill(skConcentration, Value, Chance);
 end;
 
-procedure TSkills.TryBodybuildingSkill;
+procedure TSkills.TryBodybuildingSkill(ASkill: TSkillEnum);
 begin
-  if Player.WeaponSkill in [skBlade .. skBow] then
-    with CWeaponSkillTable[Player.WeaponSkill].Bodybuilding do
+  if ASkill in [skBlade .. skBow] then
+    with CWeaponSkillTable[ASkill].Bodybuilding do
       Self.TryWeaponSkill(skBodybuilding, Value, Chance);
 end;
 
-procedure TSkills.TryMeditationSkill;
+procedure TSkills.TryMeditationSkill(ASkill: TSkillEnum);
 begin
-  if Player.WeaponSkill in [skBlade .. skBow] then
-    with CWeaponSkillTable[Player.WeaponSkill].Meditation do
+  if ASkill in [skBlade .. skBow] then
+    with CWeaponSkillTable[ASkill].Meditation do
       Self.TryWeaponSkill(skMeditation, Value, Chance);
 end;
 
-procedure TSkills.DoWeaponSkill;
+procedure TSkills.DoWeaponSkill(ASkill: TSkillEnum);
 begin
-  Self.DoSkill(Player.WeaponSkill, 2);
-  Self.TryAthleticsSkill;
-  Self.TryConcentrationSkill;
-  Self.TryDodgeSkill;
+  Self.DoSkill(ASkill, 2);
+  Self.TryAthleticsSkill(ASkill);
+  Self.TryConcentrationSkill(ASkill);
+  Self.TryDodgeSkill(ASkill);
   Self.TryAwarenessSkill;
-  Self.TryBodybuildingSkill;
-  Self.TryMeditationSkill;
+  Self.TryBodybuildingSkill(ASkill);
+  Self.TryMeditationSkill(ASkill);
 end;
 
 function TSkills.GetName(I: TSkillEnum): string;
