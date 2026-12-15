@@ -460,7 +460,7 @@ begin
   RecordDaggerAttack(True);
   ApplyWeaponPoison(Mob, The, True);
   Skills.DoSkillChance(skStealth, 75);
-  Skills.DoSkill(skDagger);
+  Skills.DoWeaponSkill(skDagger);
   if ((Math.RandomRange(0, 7 - Ord(Game.Difficulty)) = 0) and not Mode.Wizard) then
     BreakItem(stMainHand);
   if Mob.IsDead then
