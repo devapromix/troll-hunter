@@ -52,6 +52,7 @@ uses
   Trollhunter.Quest,
   Trollhunter.Terminal,
   Trollhunter.Player,
+  Trollhunter.Skill,
   Trollhunter.Player.Helpers,
   Trollhunter.Player.Types,
   Trollhunter.Projectile.Types,
@@ -452,6 +453,8 @@ begin
   LResult := Player.MagicAttack(Index, LSpellEnum, LSplashTiles);
   if LResult = sarRejected then
     Exit;
+  if LResult = sarHit then
+    Player.Skills.DoSkill(skConcentration);
   if GetSpellData(LSpellEnum).Projectile <> prNone then
   begin
     LSymbol := Projectile.GetSpellSymbol(LSpellEnum);

@@ -387,6 +387,9 @@ begin
   if (Spellbook <> nil) and not (ASceneEnum in SpellItemSelectionScenes) and
     (ASceneEnum <> scQuit) then
     Spellbook.CancelPendingSpell;
+  if (Player <> nil) and
+    not (ASceneEnum in [scEnchant, scRecharge, scDisenchant, scQuit]) then
+    Player.PendingItemMagicTraining := False;
   Game.RenderTimeout := Game.GetRenderTimeout();
   Game.ShowEffects := False;
   Self.SceneEnum := ASceneEnum;

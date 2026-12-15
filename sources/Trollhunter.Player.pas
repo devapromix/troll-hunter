@@ -66,6 +66,7 @@ type
     FGold: Int;
     FKiller: string;
     FCriticalStreak: UInt;
+    FPendingItemMagicTraining: Boolean;
     FRace: TRaceEnum;
     FClass: TClassEnum;
     FItemIsSell: Boolean;
@@ -157,6 +158,9 @@ type
     function WeaponFireRange: UInt;
     function FireRange: UInt;
     function CriticalStreakBonus: UInt;
+    procedure CompleteItemMagicTraining;
+    property PendingItemMagicTraining: Boolean read FPendingItemMagicTraining
+      write FPendingItemMagicTraining;
     function RangedMinDamage: UInt;
     function RangedMaxDamage: UInt;
     function CanRangedAttack: boolean;
@@ -305,6 +309,14 @@ begin
     StatusEffects.StatusEffect[seStealth] := 0;
     MsgLog.Add('You are no longer hidden in the shadows.');
   end;
+end;
+
+procedure TPlayer.CompleteItemMagicTraining;
+begin
+  if not FPendingItemMagicTraining then
+    Exit;
+  FPendingItemMagicTraining := False;
+  Skills.DoSkill(skConcentration);
 end;
 
 procedure TPlayer.ApplyWeaponPoison(AMob: TMob; const AThe: string;
@@ -820,7 +832,6 @@ begin
         Mob.StatusEffects.StatusEffect[LStatus], LDuration + 1);
       MsgLog.Add(Format('You cast %s on %s (%d turns).',
         [LSpell.Name, The, LDuration]));
-      Skills.DoSkill(skConcentration);
       Result := sarHit;
       Exit;
     end;
@@ -853,7 +864,6 @@ begin
       LHealing := Min(LHealing, Max(0, Int(Attributes.Attrib[atMaxLife].Value) -
         Int(Attributes.Attrib[atLife].Value)));
       Attributes.Modify(atLife, LHealing);
-      Skills.DoSkill(skConcentration);
       MsgLog.Add(Format('You drain %d life from %s.', [LHealing, The]));
     end;
     if Mob.IsDead then
@@ -1332,6 +1342,7 @@ begin
   Skills.Clear();
   Spellbook.Clear();
   FItemIsSell := False;
+  FPendingItemMagicTraining := False;
   FSellMode := smGeneral;
   Items_Inventory_Clear();
   Self.Empty;
@@ -1403,7 +1414,10 @@ begin
       Exit;
   end
   else
+  begin
+    CompleteItemMagicTraining;
     Self.Calc;
+  end;
   Scenes.SetScene(scInv);
 end;
 
@@ -1626,7 +1640,6 @@ begin
       begin
         if (Attributes.Attrib[atMana].Value >= ItemBase[I].ManaCost) then
         begin
-          Skills.DoSkill(skConcentration);
           Attributes.Modify(atMana, -ItemBase[I].ManaCost);
           Statictics.Inc(stSpCast);
         end
@@ -1639,6 +1652,12 @@ begin
         end;
       end;
       DoEffects(FItem.Effects, FItem.Value, 1, LTeleportX, LTeleportY);
+      if T in ScrollTypeItems + RuneTypeItems then
+      begin
+        FPendingItemMagicTraining := True;
+        if not (Scenes.SceneEnum in [scEnchant, scRecharge, scDisenchant]) then
+          CompleteItemMagicTraining;
+      end;
       Self.Calc;
       Wait;
     end;
@@ -2055,6 +2074,7 @@ begin
   FItem.Value := MaxCharges;
   Items_Inventory_SetItem(Index, FItem);
   MsgLog.Add(Format('You recharge %s.', [Items.GetNameThe(FItem)]));
+  CompleteItemMagicTraining;
   Scenes.SetScene(scInv);
   Self.Calc;
 end;
@@ -2171,6 +2191,7 @@ begin
   if (Items_Inventory_DeleteItem(Index, FItem) > 0) then
   begin
     Items.AddItemToInv(itmArcane_Orb, Amount);
+    CompleteItemMagicTraining;
     MsgLog.Add(Format('%s dissolves into pure arcane energy.',
       [Items.GetNameThe(FItem)]));
     if Amount = 1 then
@@ -2855,7 +2876,6 @@ begin
     MsgLog.Add(Format(CResourceGainFormat, ['Mana', Min(Self.Attributes.Attrib[atMaxMana].Value -
       Self.Attributes.Attrib[atMana].Value, V)]));
     Self.Attributes.Modify(atMana, V);
-    Skills.DoSkill(skConcentration);
   end;
   // Regeneration
   if (efRegeneration in Effects) then
@@ -2863,7 +2883,6 @@ begin
     V := Value + Skills.Skill[skConcentration].Value;
     StatusEffects.Modify(seRegen, V);
     MsgLog.Add('A soothing green light wraps around you, sealing your wounds.');
-    Skills.DoSkill(skConcentration);
   end;
   // Charges
   if (efCharges in Effects) then

@@ -226,13 +226,13 @@ begin
       Exit;
     MsgLog.Add(Format('You read %s.', [LScrollName]));
     Player.Statictics.Inc(stScrRead);
-    Player.Skills.DoSkill(skConcentration);
   end
   else
     LManaCost := GetSpellData(FPendingSpell).ManaCost;
   CancelPendingSpell;
   Player.Attributes.Modify(atMana, -LManaCost);
   Player.Statictics.Inc(stSpCast);
+  Player.Skills.DoSkill(skConcentration);
   Player.Calc;
   Player.Wait;
 end;
@@ -306,6 +306,7 @@ begin
     if (Player.StatusEffects.StatusEffect[LStatus] > LPreviousDuration[LStatus]) or
       ((LStatus = seNatureEye) and (efVision in LSpell.Effects)) then
       Player.StatusEffects.Modify(LStatus, 1);
+  Player.Skills.DoSkill(skConcentration);
   Player.Calc;
   Scenes.SetScene(scGame);
   Player.Wait;
