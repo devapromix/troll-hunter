@@ -244,6 +244,7 @@ uses
   Trollhunter.Scenes,
   Trollhunter.Player,
   Trollhunter.Attribute,
+  Trollhunter.Skill,
   Trollhunter.Helpers;
 
   { TTalents }
@@ -376,14 +377,30 @@ begin
 end;
 
 function TTalents.IsAvailable(const ATalent: TTalentEnum): boolean;
+const
+  CSkillEffects: array [skStealth .. skBow] of TEffect = (
+    efPrmStealth, efPrmAthletics, efPrmDodge, efPrmConcentration,
+    efPrmToughness, efPrmAwareness, efPrmBodybuilding, efPrmMeditation,
+    efPrmEnchant_Item, efPrmPoisoning, efPrmBlade, efPrmAxe, efPrmSpear,
+    efPrmMace, efPrmDagger, efPrmStaff, efPrmWand, efPrmBow);
 var
   LNextLevel: UInt;
+  LSkill: TSkillEnum;
 begin
   LNextLevel := Self.NextLevel(ATalent);
   Result := (Player.HClass in TalentBase[ATalent].Classes) and
     (Player.HRace in TalentBase[ATalent].Races) and
     (LNextLevel <= TalentBase[ATalent].MaxLevel) and
     (Player.Attributes.Attrib[atLev].Value >= Self.RequiredPlayerLevel(ATalent, LNextLevel));
+  if not Result then
+    Exit;
+  for LSkill := skStealth to skBow do
+    if (CSkillEffects[LSkill] in TalentBase[ATalent].Effects) and
+      (Player.Skills.Skill[LSkill].Value >= SkillMax) then
+    begin
+      Result := False;
+      Exit;
+    end;
 end;
 
 function TTalents.GetDescription(I: TTalentEnum): string;
