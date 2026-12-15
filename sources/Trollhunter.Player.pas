@@ -2590,8 +2590,6 @@ begin
       MsgLog.Add(Terminal.Colorize('You gained 1 talent point.', clAlarm));
       Statictics.Inc(stScore);
     end;
-    Statictics.Inc(stTurn, Attributes.Attrib[atLev].Value *
-      Attributes.Attrib[atLev].Value);
   end;
 end;
 
