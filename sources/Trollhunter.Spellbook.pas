@@ -271,20 +271,8 @@ begin
     MsgLog.Add('You need more mana!');
     Exit;
   end;
-  if ASpellEnum = spTownPortal then
-  begin
-    if Map.GetTileEnum(Player.X, Player.Y, Map.Current) = teStash then
-    begin
-      MsgLog.Add('You cannot open a portal on a stash.');
-      Exit;
-    end;
-    if (Map.Current = deDark_Wood) and
-      (Player.X = Game.Spawn.X) and (Player.Y = Game.Spawn.Y) then
-    begin
-      MsgLog.Add('You cannot open a portal at the town arrival point.');
-      Exit;
-    end;
-  end;
+  if (ASpellEnum = spTownPortal) and not Player.CanOpenTownPortal then
+    Exit;
   if ASpellEnum in [spIdentify, spInfusion] then
   begin
     FPendingSpell := ASpellEnum;

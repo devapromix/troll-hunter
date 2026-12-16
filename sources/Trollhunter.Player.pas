@@ -174,6 +174,7 @@ type
     procedure Drop(Index: Int);
     procedure DropAmount(Index: Int);
     procedure UseItem(Index: Int);
+    function CanOpenTownPortal: Boolean;
     function TryGetTeleportTarget(const Value: UInt; out TargetX, TargetY: Int): Boolean;
     procedure DoEffects(const Effects: TEffects; const Value: UInt = 0;
       const Multiplier: UInt = 1; const TeleportX: Int = -1;
@@ -1595,6 +1596,8 @@ begin
         MsgLog.Add('You have nothing to identify.');
         Exit;
       end;
+      if (efTownPortal in FItem.Effects) and not CanOpenTownPortal then
+        Exit;
       LTeleportX := -1;
       LTeleportY := -1;
       if (efTeleportation in FItem.Effects) then
@@ -2726,6 +2729,23 @@ begin
   Result := (Map.GetTileEnum(X, Y, Map.Current) = teStash);
 end;
 
+function TPlayer.CanOpenTownPortal: Boolean;
+begin
+  Result := False;
+  if Map.GetTileEnum(X, Y, Map.Current) = teStash then
+  begin
+    MsgLog.Add('You cannot open a portal on a stash.');
+    Exit;
+  end;
+  if (Map.Current = deDark_Wood) and
+    (X = Game.Spawn.X) and (Y = Game.Spawn.Y) then
+  begin
+    MsgLog.Add('You cannot open a portal at the town arrival point.');
+    Exit;
+  end;
+  Result := True;
+end;
+
 function TPlayer.TryGetTeleportTarget(const Value: UInt;
   out TargetX, TargetY: Int): Boolean;
 var
@@ -2954,14 +2974,8 @@ begin
   // Town Portal
   if (efTownPortal in Effects) then
   begin
-    if (Map.Current = deDark_Wood) and
-      (X = Game.Spawn.X) and (Y = Game.Spawn.Y) then
+    if not CanOpenTownPortal then
       Exit;
-    if Map.GetTileEnum(X, Y, Map.Current) = teStash then
-    begin
-      MsgLog.Add('You cannot open a portal on a stash.');
-      Exit;
-    end;
     if Map.GetTileEnum(Game.Portal.X, Game.Portal.Y, Game.PortalMap) = tePortal then
       Map.SetTileEnum(Game.Portal.X, Game.Portal.Y, Game.PortalMap,
         Game.PortalTile);
