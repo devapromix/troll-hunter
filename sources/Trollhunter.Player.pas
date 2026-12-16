@@ -1638,18 +1638,8 @@ begin
       end;
       if (T in ScrollTypeItems + RuneTypeItems) then
       begin
-        if (Attributes.Attrib[atMana].Value >= ItemBase[I].ManaCost) then
-        begin
-          Attributes.Modify(atMana, -ItemBase[I].ManaCost);
-          Statictics.Inc(stSpCast);
-        end
-        else
-        begin
-          MsgLog.Add('You need more mana!');
-          Self.Calc;
-          Wait;
-          Exit;
-        end;
+        Attributes.Modify(atMana, -ItemBase[I].ManaCost);
+        Statictics.Inc(stSpCast);
       end;
       DoEffects(FItem.Effects, FItem.Value, 1, LTeleportX, LTeleportY);
       if T in ScrollTypeItems + RuneTypeItems then
