@@ -2730,6 +2730,10 @@ begin
 end;
 
 function TPlayer.CanOpenTownPortal: Boolean;
+const
+  CBlockedPortalTiles = [teWoodenFloor, teStoneFloor,
+    teUpStairs, teDnStairs, teUpStoneStairs, teDnStoneStairs,
+    teDoor, teGate];
 begin
   Result := False;
   if Map.GetTileEnum(X, Y, Map.Current) = teStash then
@@ -2741,6 +2745,11 @@ begin
     (X = Game.Spawn.X) and (Y = Game.Spawn.Y) then
   begin
     MsgLog.Add('You cannot open a portal at the town arrival point.');
+    Exit;
+  end;
+  if Map.GetTileEnum(X, Y, Map.Current) in CBlockedPortalTiles then
+  begin
+    MsgLog.Add('You cannot open a portal here.');
     Exit;
   end;
   Result := True;
